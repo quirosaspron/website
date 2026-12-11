@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Project write-ups by Mateo Quiros Aspron.">
+    <title>Projects · Mateo Quiros Aspron</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261024-m">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --background: #f7f7f2;
+        --foreground: #151515;
+        --secondary: #716f69;
+        --line: rgba(21, 21, 21, .24);
+        --ui-font: "Inter", Arial, sans-serif;
+        --display-font: Optima, "Optima Nova", "Segoe UI", Arial, sans-serif;
+        color-scheme: light;
+      }
+      :root.dark {
+        --background: #151515;
+        --foreground: #f1efe9;
+        --secondary: #a9a7a1;
+        --line: rgba(241, 239, 233, .28);
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: var(--background); color: var(--foreground); font: 14px/1.4 var(--ui-font); }
+      a, button { color: inherit; font: inherit; }
+      a { text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        min-height: 74px;
+        padding: 12px max(18px, calc((100vw - 1100px) / 2));
+        border-bottom: 1px solid var(--line);
+      }
+      .site-name { font: 400 18px/1 var(--display-font); letter-spacing: .2em; text-transform: uppercase; }
+      .header-actions { display: flex; align-items: center; gap: 14px; }
+      .nav-link { color: var(--secondary); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+      .theme-button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 16px; cursor: pointer; }
+      main { width: min(100% - 36px, 1200px); margin: 0 auto; padding: clamp(44px, 8vw, 100px) 0; }
+      h1 { margin: 0 0 48px; font: 400 clamp(2rem, 7vw, 6.5rem)/1 var(--display-font); letter-spacing: .18em; text-transform: uppercase; }
+      .project-list { border-top: 1px solid var(--line); }
+      .project-list > p { margin: 0; padding: 24px 0; color: var(--secondary); font-size: 12px; }
+      @media (max-width: 720px) {
+        .site-name { font-size: 13px; letter-spacing: .13em; }
+        h1 { letter-spacing: .12em; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="./index.html">Mateo Quiros Aspron</a>
+      <nav class="header-actions" aria-label="Site navigation">
+        <a class="nav-link" href="./index.html">← Main site</a>
+        <a class="nav-link" href="./notes.html">Notes</a>
+        <button class="theme-button" id="project-theme" type="button" aria-label="Switch to dark mode">◐</button>
+      </nav>
+    </header>
+    <main>
+      <h1>Projects</h1>
+      <div class="project-list">
+        <p>No project write-ups published yet.</p>
+      </div>
+    </main>
+    <script>
+      const themeButton = document.querySelector('#project-theme');
+      const themeStorageKey = 'mateo-site-theme';
+
+      function applyTheme(theme) {
+        const dark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', dark);
+        themeButton.textContent = dark ? '☼' : '◐';
+        themeButton.setAttribute('aria-label', dark ? 'Switch to bright mode' : 'Switch to dark mode');
+      }
+
+      applyTheme(localStorage.getItem(themeStorageKey));
+      themeButton.addEventListener('click', () => {
+        const theme = document.documentElement.classList.contains('dark') ? 'bright' : 'dark';
+        applyTheme(theme);
+        localStorage.setItem(themeStorageKey, theme);
+      });
+    </script>
+  </body>
+</html>
