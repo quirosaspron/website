@@ -48,7 +48,14 @@
       main { width: min(100% - 36px, 1200px); margin: 0 auto; padding: clamp(44px, 8vw, 100px) 0; }
       h1 { margin: 0 0 48px; font: 400 clamp(2rem, 7vw, 6.5rem)/1 var(--display-font); letter-spacing: .18em; text-transform: uppercase; }
       .project-list { border-top: 1px solid var(--line); }
-      .project-list > p { margin: 0; padding: 24px 0; color: var(--secondary); font-size: 12px; }
+      .project-link { display: block; position: relative; padding: 24px 36px 24px 0; border-bottom: 1px solid var(--line); }
+      .project-link:hover { text-decoration: none; }
+      .project-link:hover h2 { text-decoration: underline; text-underline-offset: .16em; }
+      .project-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+      .project-link h2 { margin: 0; font: 400 clamp(1.45rem, 3vw, 2.15rem)/1.2 var(--display-font); }
+      .project-link p { margin: .55rem 0 0; color: var(--secondary); }
+      .project-link .project-status { margin: 0 0 .55rem; font-size: .69rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+      .project-arrow { position: absolute; top: 24px; right: 2px; font-size: 1.2rem; }
       @media (max-width: 720px) {
         .site-name { font-size: 13px; letter-spacing: .13em; }
         h1 { letter-spacing: .12em; }
@@ -67,7 +74,12 @@
     <main>
       <h1>Projects</h1>
       <div class="project-list">
-        <p>No project write-ups published yet.</p>
+        <a class="project-link" href="./distillation/index.html">
+          <p class="project-status">Work in progress</p>
+          <h2>Building a Digital Twin for a Chemical Distillation Plant</h2>
+          <p>From ESP32 sensor hardware to physics-informed predictions and an operator interface.</p>
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </main>
     <script>
