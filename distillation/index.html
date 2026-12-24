@@ -57,6 +57,8 @@
       .hero-image { object-fit: cover; object-position: 53% center; }
       .hero::after { content: ''; background: radial-gradient(ellipse at center, rgba(12, 12, 12, .34), rgba(12, 12, 12, .06)); }
       .hero h1 { width: min(100%, 1160px); margin: 0; font: 400 clamp(1.9rem, 5.5vw, 5.25rem)/1.15 var(--display-font); letter-spacing: .14em; text-align: center; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .34); }
+      .site-visit { width: min(100% - 56px, 950px); margin: clamp(2rem, 5vw, 4rem) auto 0; }
+      .site-visit img { width: 100%; border-radius: 2px; }
       .lead-in { margin: 0 0 2rem; padding-bottom: 1.65rem; border-bottom: 1px solid var(--line); }
       .prose .lede { max-width: 66ch; margin: 0 0 .85rem; font-size: clamp(1.12rem, 2vw, 1.45rem); line-height: 1.55; }
       .hero-links { color: var(--secondary); font-size: .83rem; overflow-wrap: anywhere; }
@@ -78,6 +80,29 @@
       .section-media figure { margin: 0; }
       .section-media img { width: 100%; border-radius: 2px; }
       .section-media figcaption { font-size: .76rem; line-height: 1.55; }
+      .sensor-layout { container-type: inline-size; }
+      .sensor-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+      .prose .sensor-view-label { margin: 0 0 .4rem; color: var(--secondary); font-size: .72rem; }
+      .sensor-drawing, .sensor-site-photo { position: relative; aspect-ratio: 5 / 4; overflow: clip; background: var(--surface); border-radius: 3px; }
+      .sensor-site-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .sensor-column, .sensor-tank, .sensor-pipe { position: absolute; border: 1px solid var(--secondary); }
+      .sensor-column { top: 14%; left: 45%; width: 16%; height: 70%; border-radius: 35% / 8%; background: repeating-linear-gradient(to bottom, transparent 0 calc(10% - 1px), var(--line) calc(10% - 1px) 10%); }
+      .sensor-tank { top: 59%; width: 19%; height: 23%; border-radius: 22% / 16%; }
+      .feed-tank { left: 7.5%; }
+      .product-tank { left: 74.5%; }
+      .feed-pipe { left: 26.5%; top: 61%; width: 18.5%; height: 10%; border-bottom: 0; border-right: 0; }
+      .product-pipe { left: 61%; top: 29%; width: 24%; height: 30%; border-bottom: 0; border-left: 0; }
+      .sensor-tag, .sensor-marker { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
+      .sensor-tag { font-size: clamp(.54rem, 1vw, .68rem); color: var(--secondary); white-space: nowrap; }
+      .sensor-marker { --marker: var(--diagram-accent); z-index: 1; display: grid; place-items: center; width: 27px; height: 27px; padding: 0; border: 1px solid var(--marker); border-radius: 50%; background: var(--background); color: var(--marker); font: 700 .72rem/1 var(--ui-font); }
+      button.sensor-marker { cursor: pointer; }
+      .sensor-marker.temp { --marker: var(--diagram-warm); }
+      .sensor-marker.level { --marker: var(--diagram-cool); }
+      .sensor-marker.flow { --marker: var(--foreground); }
+      .sensor-marker[aria-pressed="true"], .photo-marker.is-active { box-shadow: 0 0 0 2px var(--marker); }
+      .sensor-details { padding: .55rem .85rem; border: 1px solid var(--line); margin-top: .75rem; }
+      .prose .sensor-details h4 { margin: .35rem 0 .4rem; font-size: .9rem; }
+      .prose .sensor-details p { margin: 0 0 .4rem; font-size: .85rem; line-height: 1.6; }
       .prose { min-width: 0; overflow-wrap: break-word; }
       .prose > :first-child { margin-top: 0; }
       .prose h2, .prose h3, .prose h4 { scroll-margin-top: .25em; }
@@ -133,6 +158,12 @@
       @media (max-width: 360px) {
         .contents ul { grid-template-columns: 1fr; }
       }
+      @media (max-width: 540px) {
+        .site-visit { width: calc(100% - 36px); }
+      }
+      @container (max-width: 435px) {
+        .sensor-views { grid-template-columns: minmax(0, 1fr); }
+      }
     </style>
     <script>
       try {
@@ -157,6 +188,10 @@
           <img class="hero-image" src="./media/cover-process-drawing.png" alt="" width="1238" height="446" fetchpriority="high">
           <h1 id="article-title">Building a Digital Twin for a Chemical Distillation Plant</h1>
         </header>
+        <figure class="site-visit">
+          <img src="./media/chemical-plant-3.jpg" alt="Mateo standing beside the distillation equipment on a plant platform" width="1024" height="768" loading="lazy" decoding="async">
+          <figcaption>On the distillation column platform during a site visit.</figcaption>
+        </figure>
         <div class="reading-layout">
           <nav class="contents" aria-labelledby="contents-title">
             <h2 id="contents-title">On this page</h2>
@@ -172,8 +207,9 @@
           </nav>
           <div class="article-content" id="article-text" tabindex="-1">
 <div class="story-section">
-        <div class="prose"><div class="lead-in"><p class="lede">I built a commissioned digital-twin prototype for a chemical plant, spanning sensor hardware, process modeling, a physics-informed neural network, and a recommendation system for on-site operators with an interface designed around ISA-101.</p><div class="hero-links"><p><strong>Code &amp; benchmarks:</strong> <a href="https://github.com/quirosaspron/chemical-plant-digital-twin">github.com/quirosaspron/chemical-plant-digital-twin</a></p></div></div><p>This project started because I wanted to do an ML project that solved a real problem. Most of my ML projects so far had been limited to the world of bits, but now was the time to get into the world of atoms. And I did it in a big way by getting into industrial AI. The reason why I saw an opportunity to make an outsized impact for this chemical distillation plant was talking to the operators and managers of this plant in my visits there and understanding their problems. This chemical plant only used analog sensors, some of them were on the top of 20 meter towers, that operators had to climb by ladder. So not only was it dangerous for the operators that work in 24/7 shifts, it was so impractical that sometimes they did not even record any data. Seeing how telemetry was so important in critical systems like nuclear power plants or even in optimizing and using digital twins in F1 made me convinced that we could make the operation more efficient and safe if we used real-time data to make recommendations to the operators on the key decision variables. Improving the efficiency here is not an incremental improvement. Saving money on operations costs is one benefit, but being able to increase the purity and quality of the product could open new product lines and quality requirements for high-value materials and allow the plant to use some of its most expensive equipment sitting idle.</p>
-<p>Due to regulations and safety considerations, our first solution is not an automated or autonomous system, but rather an interface that any operator can read and make better-informed decisions. I will explain briefly the way chemical distillation works, our optimization problem setup, the sensors installation, and how the machine learning system was trained. This digital twin has not yet been installed in the chemical plant for regulatory reasons, but it has been trained using real and synthetic data and is ready for action. Let&#39;s start.</p></div>
+        <div class="prose"><div class="lead-in"><p class="lede">I built a commissioned digital twin prototype for a chemical plant. It combines sensor hardware, process modeling, a physics-informed neural network, and a recommendation system for on-site operators with an interface designed around ISA-101.</p><div class="hero-links"><p><strong>Code &amp; benchmarks:</strong> <a href="https://github.com/quirosaspron/chemical-plant-digital-twin">github.com/quirosaspron/chemical-plant-digital-twin</a></p></div></div><p>I started this project because I wanted to apply machine learning to a real problem in the field of industrial AI. During visits to a chemical distillation plant, I spoke with operators and managers about how they collected data. The plant used analog sensors, some at the tops of 20-meter towers. Operators working around the clock had to climb ladders to read them, making routine data collection difficult and sometimes leaving gaps in the records.</p>
+<p>Seeing how telemetry is used in nuclear power plants and in Formula 1 digital twins made me think that real-time data could help operators make safer, more efficient decisions about key process variables. Higher product purity could also help the plant meet specifications for higher-value materials, open new product lines, and use some of its idle equipment.</p>
+<p>We designed the prototype as a decision-support interface because of safety and regulatory requirements. We trained and evaluated its models using real and synthetic data while Columna 4 remained out of service. The prototype has yet to be installed at the plant. Here’s how I approached the distillation model, the optimization problem, the sensor hardware, and the machine learning system.</p></div>
         <div class="section-media"><figure>
         <img src="./media/plant-overview.jpg" alt="Black-and-white view of the distillation tower and surrounding solvent tanks" width="1280" height="960" loading="lazy" decoding="async">
         <figcaption>The plant recovers solvents from mixtures such as methanol and toluene. The Columna 4 model in this post uses a nominal feed of 30% methanol and 70% water by mass, yielding a methanol-rich distillate and water-rich bottoms.</figcaption>
@@ -181,9 +217,9 @@
       </div>
 <div class="story-section">
         <div class="prose"><h2 id="how-distillation-works">How Distillation Works</h2>
-<p>Distillation is one of the most fundamental and energy-intensive stages in making chemical products—from oil refineries to making solvents in this case. And it is a very simple (but not easy) process. The goal of distillation is to separate a chemical mixture into different components; the better you separate them, the more pure it is. The way you do that is you take advantage of the difference in the boiling points with a distillation column.</p>
+<p>Distillation is a fundamental and energy-intensive process in chemical production, including oil refining and solvent recovery. The goal is to separate the components of a mixture. A distillation column uses differences in boiling points to produce streams that are richer in particular components.</p>
 <h3 id="what-is-a-distillation-column-and-how-does-it-work">What Is a Distillation Column and How Does It Work?</h3>
-<p>It is a tower used to separate liquid mixtures into individual components or &quot;fractions&quot; based on their different boiling points. It achieves this through a continuous, repeated cycle of vaporization and condensation, eventually yielding highly purified substances. The inputs an operator can have are heating the column with the flow rate of hot oil (reboiler duty), adjusting the pressure/vacuum of the column, or changing the rate of flow of the incoming feed. The objective is to keep the temperature at the top of the column as close as possible to the boiling point temperature of the compound that you want to separate, and we want to use the least amount of energy to do so.</p>
+<p>A distillation column is a tower that separates liquid mixtures into fractions through repeated vaporization and condensation. Operators can adjust the heat supplied by the reboiler, the column pressure, or the incoming feed rate. In this project, the aim is to keep the overhead temperature near its target while using as little energy as possible.</p>
 <figure class="media-figure animation-figure" data-animation="tower">
   <div class="animation-panel">
     <div class="animation-header">
@@ -203,7 +239,7 @@
       </div>
 <div class="story-section">
         <div class="prose"><h2 id="optimization-problem-setup">Optimization Problem Setup</h2>
-<p>For our Methanol–Water separation column (<strong>Columna 4</strong>, nominal feed 30 wt% MeOH / 70 wt% H₂O at ~1.35 psig), the core operational trade-off is minimizing reboiler energy while keeping overhead temperature and purity inside specification:</p>
+<p>For our methanol–water separation column (<strong>Columna 4</strong>, with a nominal feed of 30 wt% MeOH and 70 wt% H₂O at about 1.35 psig), the goal is to minimize energy use at the reboiler while keeping overhead temperature and purity within specification. The optimization objective is</p>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><msub><mi>u</mi><mrow><mi>t</mi><mo>:</mo><mi>t</mi><mo>+</mo><mi>H</mi></mrow></msub></munder><mtext>  </mtext><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><msub><mi>w</mi><mtext>track</mtext></msub><msup><mrow><mo fence="true">(</mo><msub><mover accent="true"><mi>q</mi><mo>^</mo></mover><mn>50</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>T</mi><mtext>sp</mtext></msub><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>+</mo><msub><mi>w</mi><mtext>risk</mtext></msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msub><mover accent="true"><mi>q</mi><mo>^</mo></mover><mn>90</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>T</mi><mi>max</mi><mo>⁡</mo></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="4.5em"/><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msub><mi>T</mi><mi>min</mi><mo>⁡</mo></msub><mo>−</mo><msub><mover accent="true"><mi>q</mi><mo>^</mo></mover><mn>10</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>+</mo><msub><mi>w</mi><mtext>slew</mtext></msub><mi mathvariant="normal">∥</mi><mi mathvariant="normal">Δ</mi><msub><mi>u</mi><mi>k</mi></msub><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \min_{u_{t:t+H}} \; \sum_{k=1}^{H} \big[ &amp; w_{\text{track}} \left(\hat{q}_{50}(t+k) - T_{\text{sp}}\right)^2 \\
  &amp;+ w_{\text{risk}} \big(\max(0, \hat{q}_{90}(t+k) - T_{\max})^2 \\
@@ -211,7 +247,7 @@
  &amp;+ w_{\text{slew}} \|\Delta u_k\|^2 \big]
 \end{aligned}</annotation></semantics></math></span></div>
 <ul>
-<li><strong>Decision variable(s):</strong> Primarily <strong>reboiler heat / steam (or hot-oil) valve</strong> (plus liquid/reflux valve in the 2-actuator MPC rollout), bounded to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>3</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\pm 3\%</annotation></semantics></math></span> per step so recommendations are always safe for an operator to execute. <em>(Feed flow and column vacuum/pressure are treated as measured disturbances/operating conditions rather than primary optimization knobs, which keeps the operator&#39;s action simple and unambiguous.)</em></li>
+<li><strong>Decision variables.</strong> The primary control is the reboiler heating valve for steam or hot oil. The two-actuator MPC rollout also controls the liquid or reflux valve. The optimizer limits each recommended valve change to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>3</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\pm 3\%</annotation></semantics></math></span> per step and treats feed flow and column pressure as measured operating conditions.</li>
 <li><strong>Target constraint:</strong> Keep the calibrated 80% forecast band <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><msub><mover accent="true"><mi>q</mi><mo>^</mo></mover><mn>10</mn></msub><mo separator="true">,</mo><msub><mover accent="true"><mi>q</mi><mo>^</mo></mover><mn>90</mn></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\hat{q}_{10}, \hat{q}_{90}]</annotation></semantics></math></span> inside the temperature spec band—e.g., <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mo stretchy="false">[</mo><mn>65.2</mn><mo separator="true">,</mo><mn>66.4</mn><mo stretchy="false">]</mo><mtext> </mtext><msup><mrow></mrow><mo>∘</mo></msup><mtext>C</mtext></mrow><annotation encoding="application/x-tex">T \in [65.2, 66.4]\,^\circ\text{C}</annotation></semantics></math></span> around <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mtext>sp</mtext></msub><mo>=</mo><mn>65.80</mn><mtext> </mtext><msup><mrow></mrow><mo>∘</mo></msup><mtext>C</mtext></mrow><annotation encoding="application/x-tex">T_{\text{sp}} = 65.80\,^\circ\text{C}</annotation></semantics></math></span> in our TEP stripper MPC benchmark, and overhead dome <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mtext>top</mtext></msub><mo>≈</mo><mn>71</mn><mtext>–</mtext><mn>78</mn><mtext> </mtext><msup><mrow></mrow><mo>∘</mo></msup><mtext>C</mtext></mrow><annotation encoding="application/x-tex">T_{\text{top}} \approx 71\text{–}78\,^\circ\text{C}</annotation></semantics></math></span> for Columna 4 Methanol–Water (~76–80 wt% distillate).</li>
 </ul>
 <figure class="media-figure animation-figure" data-animation="forecast">
@@ -230,44 +266,68 @@
       </div>
 <div class="story-section">
         <div class="prose"><h2 id="sensor-hardware-signal-conditioning">Sensor Hardware &amp; Signal Conditioning</h2>
-<p>The key variables that we need to track are the feed flow rate, oil/reboiler flow rate, temperature at different heights of the column, the tank levels, and pressure inside the column. To track these data points we used the following sensors with ESP32 microcontrollers over MQTT:</p>
-<div class="table-scroll" role="region" aria-label="Sensor Hardware &amp;amp; Signal Conditioning table" tabindex="0">
-<table>
-<thead>
-<tr>
-<th scope="col">Variable</th>
-<th scope="col">Sensor / Hardware</th>
-<th scope="col">Placement on Columna 4</th>
-<th scope="col">Known Failure Mode</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Overhead &amp; Bottoms Temp</td>
-<td>PT100 (3-wire) + MAX31865</td>
-<td>Column dome &amp; reboiler sump</td>
-<td><code>-999.0 °C</code> fault sentinel</td>
-</tr>
-<tr>
-<td>Column Pressure</td>
-<td>0.5–4.5 V transducer + ADS1115 (16-bit)</td>
-<td>Column header</td>
-<td>Supply / EMI ripple</td>
-</tr>
-<tr>
-<td>Tank Level</td>
-<td>JSN-SR04T ultrasonic</td>
-<td>Feed / product tank</td>
-<td><code>0.0</code> echo dropouts (74% in bench log) + multipath spikes</td>
-</tr>
-<tr>
-<td>Feed Flow</td>
-<td>YF-B10-S Hall-effect</td>
-<td>Feed line (Zone 7)</td>
-<td>Pulse quantization + <code>0.0</code> dropouts</td>
-</tr>
-</tbody></table>
-</div>
-<p>I had never worked with hardware before, and I had to learn how ESP32 communication works over MQTT, how to solder electronics, and how to reduce the noise from the sensors using Kalman filters.</p>
+<p>We track the feed and reboiler oil flow rates, temperatures at different heights, tank levels, and column pressure. We paired the following sensors with ESP32 microcontrollers that publish readings over MQTT.</p>
+<figure class="sensor-layout" aria-labelledby="sensor-layout-title">
+  <h3 id="sensor-layout-title">Where the sensors go</h3>
+  <div class="sensor-views">
+    <div>
+      <p class="sensor-view-label">Proposed layout</p>
+      <div class="sensor-drawing" role="group" aria-label="Proposed Columna 4 sensor layout">
+        <span class="sensor-column" aria-hidden="true"></span>
+        <span class="sensor-tank feed-tank" aria-hidden="true"></span>
+        <span class="sensor-tank product-tank" aria-hidden="true"></span>
+        <span class="sensor-pipe feed-pipe" aria-hidden="true"></span>
+        <span class="sensor-pipe product-pipe" aria-hidden="true"></span>
+        <span class="sensor-tag" style="--x:53%;--y:8%">Column 4</span>
+        <span class="sensor-tag" style="--x:17%;--y:88%">Feed tank</span>
+        <span class="sensor-tag" style="--x:84%;--y:88%">Product tank</span>
+        <button class="sensor-marker temp" type="button" data-sensor="temperature" aria-label="Overhead temperature at the column dome" style="--x:53%;--y:21%">T</button>
+        <button class="sensor-marker temp" type="button" data-sensor="temperature" aria-label="Bottoms temperature at the reboiler sump" style="--x:53%;--y:78%">T</button>
+        <button class="sensor-marker press" type="button" data-sensor="pressure" aria-label="Pressure at the column header" style="--x:67%;--y:27%">P</button>
+        <button class="sensor-marker level" type="button" data-sensor="level" aria-label="Level at the feed tank" style="--x:17%;--y:64%">L</button>
+        <button class="sensor-marker level" type="button" data-sensor="level" aria-label="Level at the product tank" style="--x:84%;--y:64%">L</button>
+        <button class="sensor-marker flow" type="button" data-sensor="flow" aria-label="Feed flow on the line to zone 7" style="--x:36%;--y:61%">F</button>
+        <span class="sensor-tag zone-tag" style="--x:75%;--y:50%">10 modeled zones</span>
+      </div>
+    </div>
+    <div>
+      <p class="sensor-view-label">Site photo · approximate areas</p>
+      <div class="sensor-site-photo">
+        <img src="./media/plant-overview.jpg" width="1280" height="960" alt="Distillation tower and tanks at the plant, viewed from above" loading="lazy" decoding="async">
+        <span class="sensor-marker photo-marker temp" data-photo-sensor="temperature" aria-hidden="true" style="--x:51%;--y:13%">T</span>
+        <span class="sensor-marker photo-marker temp" data-photo-sensor="temperature" aria-hidden="true" style="--x:48%;--y:80%">T</span>
+        <span class="sensor-marker photo-marker press" data-photo-sensor="pressure" aria-hidden="true" style="--x:57%;--y:20%">P</span>
+        <span class="sensor-marker photo-marker level" data-photo-sensor="level" aria-hidden="true" style="--x:34%;--y:60%">L</span>
+        <span class="sensor-marker photo-marker level" data-photo-sensor="level" aria-hidden="true" style="--x:24%;--y:71%">L</span>
+        <span class="sensor-marker photo-marker flow" data-photo-sensor="flow" aria-hidden="true" style="--x:46%;--y:64%">F</span>
+      </div>
+    </div>
+  </div>
+  <div class="sensor-details">
+    <section data-sensor-detail="temperature" id="sensor-temperature">
+      <h4>Temperature · Column dome and reboiler sump</h4>
+      <p>Three-wire PT100 resistance sensors with MAX31865 converters. A failed reading is reported as <code>−999.0 °C</code>. The soft sensor estimates temperatures in the 10 modeled zones between these two measurement points.</p>
+    </section>
+    <section data-sensor-detail="pressure" id="sensor-pressure">
+      <h4>Pressure · Column header</h4>
+      <p>A 0.5–4.5 V pressure transducer with a 16-bit ADS1115 converter. Power supply noise and electromagnetic interference can introduce ripple.</p>
+    </section>
+    <section data-sensor-detail="level" id="sensor-level">
+      <h4>Level · Feed and product tanks</h4>
+      <p>JSN-SR04T ultrasonic level readings can spike due to reflected echoes or return <code>0.0</code> when no echo is detected. Zero-echo dropouts accounted for 74% of readings in the bench log.</p>
+    </section>
+    <section data-sensor-detail="flow" id="sensor-flow">
+      <h4>Feed flow · Line to zone 7</h4>
+      <p>A YF-B10-S Hall-effect flow sensor measures pulses. Pulse quantization limits resolution, and some readings drop to <code>0.0</code>.</p>
+    </section>
+  </div>
+  <figcaption>Select a marker to see the hardware and common faults. The schematic shows proposed measurement points, and the photo shows the general equipment areas.</figcaption>
+</figure>
+<figure class="media-figure">
+          <img src="./media/esp32-assembly.jpg" alt="Mateo soldering electronics for the sensor prototype" width="833" height="699" loading="lazy" decoding="async">
+          <figcaption>Soldering the electronics for the sensor prototype.</figcaption>
+        </figure>
+<p>I had never worked with hardware before. I learned how to send ESP32 readings over MQTT, solder electronics, and reduce sensor noise with Kalman filters.</p>
 <p>In practice, a Kalman filter alone gets pulled off track by <code>0.0</code> echo dropouts and acoustic spikes, so we built a 4-stage conditioning pipeline (<code>ScalarKalmanFilter</code> in <code>signal_processing.py</code>):</p>
 <ol>
 <li><strong>Sentinel &amp; range check</strong> (rejects <code>-999.0</code> PT100 faults and <code>0.0</code> ultrasonic dropouts)</li>
@@ -286,20 +346,17 @@
   <figcaption id="animation-caption-filter">In the home bench log, 233 of 315 readings were zero echoes. After the first valid echo, the conditioned estimate stayed between 896 and 902 mm.</figcaption>
 </figure></div>
         <div class="section-media"><figure>
-        <img src="./media/esp32-assembly.jpg" alt="" width="833" height="699" loading="lazy" decoding="async">
-      </figure>
-<figure>
         <img src="./media/equipment-layout-sketch.png" alt="" width="645" height="805" loading="lazy" decoding="async">
       </figure></div>
       </div>
 <div class="story-section">
         <div class="prose"><h2 id="teaching-a-neural-network-to-predict-and-optimize">Teaching a Neural Network to Predict and Optimize</h2>
-<p>So the way we&#39;re going to solve this optimization problem is using a neural network, specifically a <strong>physics-informed GRU</strong>.</p>
+<p>We used a <strong>physics-informed GRU</strong> to estimate the column state for the optimization problem.</p>
 <h3 id="why-a-gru-and-why-physics-informed">Why a GRU, and Why Physics-Informed?</h3>
-<p>A <strong>GRU (Gated Recurrent Unit)</strong> is a recurrent neural network designed for time-series data. Unlike a simple feedforward network that only sees one snapshot at a time, a GRU maintains an internal hidden state that remembers recent thermal inertia, feed changes, and valve moves over a rolling window (15–20 steps).</p>
-<p>The advantage of making the network <strong>physics-informed</strong> is that we can take what we know about thermodynamics so that our network satisfies and respects that knowledge—especially when operating conditions drift outside the training data (out-of-distribution disturbances or column fouling) where a purely black-box model can hallucinate unphysical temperatures or purities.</p>
-<p>To make our network physics-informed, we&#39;ll model our distillation column using the <strong>MESH equations</strong>. One important consideration for our particular distillation column is that ours is not a series of discrete trays, but rather a <strong>packed column</strong>, which means it has a continuous separation instead of discrete trays. Meaning we can think of our column as having infinitesimal trays.</p>
-<p>Here is the first-principles derivation of the MESH equations, which ensure that the fundamental laws of physics—specifically mass and energy conservation—are obeyed throughout the distillation process.</p>
+<p>A <strong>GRU (gated recurrent unit)</strong> is a recurrent neural network designed for sequential data. It maintains a hidden state that carries information about recent temperature trends, feed changes, and valve movements across a rolling window of 15–20 steps.</p>
+<p>Making the network <strong>physics-informed</strong> lets us incorporate thermodynamic relationships into training. These relationships help discourage physically implausible temperature or purity predictions when conditions move outside the training range, as they can during disturbances or column fouling.</p>
+<p>We modeled the distillation column using the <strong>MESH equations</strong>. Columna 4 is a <strong>packed column</strong>, so the vapor and liquid phases are in continuous contact along its height. We can approximate this continuous process by dividing the column into small stages.</p>
+<p>The MESH equations describe mass and energy conservation, phase equilibrium, and composition constraints throughout distillation.</p>
 <figure class="media-figure animation-figure" data-animation="sensor">
   <div class="animation-panel">
     <div class="animation-header">
@@ -325,9 +382,9 @@
   <figcaption id="animation-caption-stage">Feed enters zone 7. Liquid carries material down, vapor carries it up, and the reboiler supplies the energy for boilup.</figcaption>
 </figure>
 <h4 id="conservation-and-equilibrium-principles">Conservation and Equilibrium Principles</h4>
-<p>The system operates under the assumption of <strong>Vapor-Liquid Equilibrium (VLE)</strong>. The acronym <strong>MESH</strong> defines the governing framework: <strong>Material Balance (M)</strong>, <strong>Equilibrium (E)</strong>, <strong>Summation Constraint (S)</strong>, and <strong>Heat Balance (H)</strong>. For each tray <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, the inputs consist of the liquid stream <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">L_{j-1}</annotation></semantics></math></span>, the vapor stream <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{j+1}</annotation></semantics></math></span>, and an optional feed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">F_j</annotation></semantics></math></span>. The outputs include the liquid overflowing to the stage below <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">L_j</annotation></semantics></math></span> and the vapor rising to the stage above <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">V_j</annotation></semantics></math></span>.</p>
+<p>The model assumes <strong>vapor–liquid equilibrium (VLE)</strong>. <strong>MESH</strong> stands for <strong>material balance (M)</strong>, <strong>equilibrium (E)</strong>, <strong>summation constraint (S)</strong>, and <strong>heat balance (H)</strong>. For tray <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, the inputs are liquid <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">L_{j-1}</annotation></semantics></math></span> from above, vapor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{j+1}</annotation></semantics></math></span> from below, and an optional feed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">F_j</annotation></semantics></math></span>. The outputs are liquid <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">L_j</annotation></semantics></math></span> flowing to the tray below and vapor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">V_j</annotation></semantics></math></span> rising to the tray above.</p>
 <h4 id="-m-material-balance">(M) Material Balance</h4>
-<p>Mass conservation requires that the total mass entering the stage equals the total mass leaving, accounting for accumulation. For component <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> on tray <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, the dynamic mole balance is expressed as:</p>
+<p>Mass conservation requires that the accumulation in a stage equal the difference between what enters and what leaves. For component <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> on tray <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, the dynamic mole balance is</p>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mo stretchy="false">(</mo><msub><mi>M</mi><mi>j</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>F</mi><mi>j</mi></msub><msub><mi>z</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>L</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>V</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>y</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mo stretchy="false">(</mo><msub><mi>L</mi><mi>j</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>V</mi><mi>j</mi></msub><msub><mi>y</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{d(M_j x_{i,j})}{dt} = F_j z_{i,j} + L_{j-1} x_{i,j-1} + V_{j+1} y_{i,j+1} - (L_j x_{i,j} + V_j y_{i,j})</annotation></semantics></math></span></div>
 <p>In this equation, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">M_j</annotation></semantics></math></span> represents the total liquid holdup on tray <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, while <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">x_{i,j}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_{i,j}</annotation></semantics></math></span> denote the mole fractions of the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>-th component in the liquid and vapor phases, respectively.</p>
 <h4 id="-e-equilibrium-relationship">(E) Equilibrium Relationship</h4>
@@ -343,7 +400,7 @@
 </figure>
 <p>The model assumes that the vapor and liquid streams leaving the tray are in thermodynamic equilibrium. This relationship is defined by the equilibrium ratio <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">K_{i,j}</annotation></semantics></math></span>, which is a function of the tray temperature <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">T_j</annotation></semantics></math></span>, pressure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">P_j</annotation></semantics></math></span>, and composition <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">x_{i,j}</annotation></semantics></math></span>:</p>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>K</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>T</mi><mi>j</mi></msub><mo separator="true">,</mo><msub><mi>P</mi><mi>j</mi></msub><mo separator="true">,</mo><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo stretchy="false">)</mo><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_{i,j} = K_{i,j}(T_j, P_j, x_{i,j}) x_{i,j}</annotation></semantics></math></span></div>
-<p>Following a modified Raoult’s Law, the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span>-value is defined as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>γ</mi><mi>i</mi></msub><msubsup><mi>P</mi><mi>i</mi><mtext>sat</mtext></msubsup><mo stretchy="false">(</mo><msub><mi>T</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><msub><mi>P</mi><mi>j</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">K_{i,j} = \frac{\gamma_i P_i^{\text{sat}}(T_j)}{P_j}</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\gamma_i</annotation></semantics></math></span> represents the activity coefficient and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>i</mi><mtext>sat</mtext></msubsup></mrow><annotation encoding="application/x-tex">P_i^{\text{sat}}</annotation></semantics></math></span> is the vapor pressure determined via the Antoine equation.</p>
+<p>Using modified Raoult’s law, the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span>-value is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>γ</mi><mi>i</mi></msub><msubsup><mi>P</mi><mi>i</mi><mtext>sat</mtext></msubsup><mo stretchy="false">(</mo><msub><mi>T</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><msub><mi>P</mi><mi>j</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">K_{i,j} = \frac{\gamma_i P_i^{\text{sat}}(T_j)}{P_j}</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\gamma_i</annotation></semantics></math></span> is the activity coefficient and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>i</mi><mtext>sat</mtext></msubsup></mrow><annotation encoding="application/x-tex">P_i^{\text{sat}}</annotation></semantics></math></span> is the saturation vapor pressure from the Antoine equation.</p>
 <h4 id="-s-summation-constraint">(S) Summation Constraint</h4>
 <p>The mole fractions in both the liquid and vapor phases must satisfy the physical constraint that their sum is equal to unity:</p>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mspace width="1em"/><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>y</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_{i} x_{i,j} = 1, \quad \sum_{i} y_{i,j} = 1</annotation></semantics></math></span></div>
@@ -376,10 +433,10 @@
 </ul>
 <p>In these PDEs, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">h_L</annotation></semantics></math></span> represents the liquid holdup per unit height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mtext>kmol/m</mtext><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\text{kmol/m}]</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_i(z, t)</annotation></semantics></math></span> is the feed rate distribution, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>z</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q(z,t)</annotation></semantics></math></span> is the heat transfer per unit length. We assume negligible vapor holdup (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>V</mi></msub><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_V \approx 0</annotation></semantics></math></span>).</p>
 <h4 id="note-on-quasi-steady-state-approximation">Note on Quasi-Steady State Approximation</h4>
-<p>Vapor has a very low density compared to the liquid, even though most of the column is filled with vapor. Most of the moles are in liquid form. And also, vapor has a higher velocity compared to liquid. Because of this combination of lower density and higher velocity, the accumulation of mass in the vapor phase over time is virtually zero.</p>
-<p>Why is this simplification done? To avoid numerical stiffness. Numerical stiffness comes when the system is evolving slowly, but you still need to track tiny changes in the system. This makes the solution take a very long time to compute. Stiffness comes when you have very different time scales, meaning you have a very slow-moving component and another very fast-moving component in your system. So to sum it up, you need to take lots of steps to get to the solution, but in a stiff system you can only take small steps. A way to avoid this is, if it makes sense, to ignore the precision in one of those components.</p>
-<p>What is the physical implication of this? Changes in the heat at the bottom reflect instantly on the vapor at the top. Realistically, changes take some time to reflect. But for processes that take hours, a simplification in a 30-second change is not that relevant.</p>
-<p>Mathematically this changes the differential equation into an algebraic equation. This makes the system less stiff and allows your steps to be larger. Instead of calculating every millisecond, the solver can step forward by seconds or even minutes.</p></div>
+<p>Vapor is much less dense than liquid. Even though it fills much of the column, most of the moles are in the liquid phase. The vapor also moves faster, so the model treats its accumulation as negligible.</p>
+<p>This approximation reduces numerical stiffness. When fast and slow dynamics coexist, a solver may have to take small steps to track changes in the fast component even though the process of interest evolves more slowly. Approximating the fast dynamics can allow larger time steps.</p>
+<p>In the model, the vapor responds immediately to changes in reboiler heat. In the physical column, that response takes time. A delay on the order of seconds can be small relative to a process that evolves over hours.</p>
+<p>Mathematically, the approximation replaces the vapor accumulation equation with an algebraic balance, allowing the solver to step forward on the slower time scale.</p></div>
         <div class="section-media"><figure>
         <img src="./media/upper-column-sketch.png" alt="" width="592" height="653" loading="lazy" decoding="async">
       </figure>
@@ -401,17 +458,17 @@
 <li><strong>Differentiable Physics Loss (Training the GRU):</strong> Instead of backpropagating through every stage&#39;s ODE at every training step, we embed the core thermodynamic rules directly into the GRU&#39;s loss function (<code>compute_mesh_vle_loss</code> in <code>soft_sensor.py</code>):</li>
 </ol>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mtext>physics</mtext></msub><mo>=</mo><msub><mi>λ</mi><mtext>vle</mtext></msub><mrow><mo fence="true">(</mo><msub><mi mathvariant="script">L</mi><mtext>VLE, top</mtext></msub><mo>+</mo><msub><mi mathvariant="script">L</mi><mtext>VLE, bot</mtext></msub><mo fence="true">)</mo></mrow><mo>+</mo><msub><mi>λ</mi><mtext>mono</mtext></msub><mtext> </mtext><msub><mi mathvariant="script">L</mi><mtext>mono</mtext></msub><mo>+</mo><msub><mi>λ</mi><mtext>order</mtext></msub><mtext> </mtext><msub><mi mathvariant="script">L</mi><mtext>order</mtext></msub></mrow><annotation encoding="application/x-tex">\mathcal{L}_{\text{physics}} = \lambda_{\text{vle}} \left(\mathcal{L}_{\text{VLE, top}} + \mathcal{L}_{\text{VLE, bot}}\right) + \lambda_{\text{mono}}\,\mathcal{L}_{\text{mono}} + \lambda_{\text{order}}\,\mathcal{L}_{\text{order}}</annotation></semantics></math></span></div>
-<p>Each term enforces a simple physical law the network is not allowed to violate:</p>
+<p>Each term penalizes a prediction that departs from an expected physical relationship.</p>
 <ol>
 <li><strong>Bubble-Point VLE Consistency (Top &amp; Bottom):</strong> Given the measured sensor temperature <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> and pressure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span> at the dome and sump, the GRU&#39;s predicted methanol fraction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\hat{x}_m</annotation></semantics></math></span> (converted to mole fraction, with water <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>w</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">x_w = 1 - \hat{x}_m</annotation></semantics></math></span>) must produce a bubble-point pressure matching the measured column pressure via modified Raoult&#39;s Law (Antoine <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mtext>sat</mtext></msup><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P^{\text{sat}}(T)</annotation></semantics></math></span> + Margules activity coefficients <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>m</mi></msub><mo separator="true">,</mo><msub><mi>γ</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">\gamma_m, \gamma_w</annotation></semantics></math></span>):</li>
 </ol>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mtext>calc</mtext></msub><mo stretchy="false">(</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>m</mi></msub><mo separator="true">,</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>m</mi></msub><msub><mi>γ</mi><mi>m</mi></msub><msubsup><mi>P</mi><mi>m</mi><mtext>sat</mtext></msubsup><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>x</mi><mi>w</mi></msub><msub><mi>γ</mi><mi>w</mi></msub><msubsup><mi>P</mi><mi>w</mi><mtext>sat</mtext></msubsup><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi mathvariant="script">L</mi><mtext>VLE</mtext></msub><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mrow><msub><mi>P</mi><mtext>calc</mtext></msub><mo>−</mo><mi>P</mi></mrow><mi>P</mi></mfrac><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_{\text{calc}}(\hat{x}_m, T) = \hat{x}_m \gamma_m P_m^{\text{sat}}(T) + x_w \gamma_w P_w^{\text{sat}}(T), \qquad \mathcal{L}_{\text{VLE}} = \left(\frac{P_{\text{calc}} - P}{P}\right)^2</annotation></semantics></math></span></div>
 <ol start="2">
-<li><strong>Axial Temperature Monotonicity:</strong> Heat enters at the bottom reboiler and leaves at the top condenser, so predicted zone temperatures must increase from top (zone 1) to bottom (zone 10):</li>
+<li><strong>Axial Temperature Monotonicity.</strong> Heat enters at the reboiler and leaves at the condenser. The loss penalizes temperature decreases between adjacent predicted zones from top (zone 1) to bottom (zone 10).</li>
 </ol>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mtext>mono</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mn>9</mn></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>9</mn></munderover><mi>max</mi><mo>⁡</mo><mtext> ⁣</mtext><msup><mrow><mo fence="true">(</mo><mn>0</mn><mo separator="true">,</mo><mtext>  </mtext><msub><mover accent="true"><mi>T</mi><mo>^</mo></mover><mi>k</mi></msub><mo>−</mo><msub><mover accent="true"><mi>T</mi><mo>^</mo></mover><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathcal{L}_{\text{mono}} = \frac{1}{9}\sum_{k=1}^{9} \max\!\left(0,\; \hat{T}_k - \hat{T}_{k+1}\right)^2</annotation></semantics></math></span></div>
 <ol start="3">
-<li><strong>Separation Ordering:</strong> Because methanol is more volatile than water, distillate purity must never be lower than bottoms purity (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>B</mi></msub><mo>≤</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">\hat{x}_B \le \hat{x}_D</annotation></semantics></math></span>):</li>
+<li><strong>Separation Ordering.</strong> Because methanol is more volatile than water, the loss penalizes predictions with a lower methanol fraction in the distillate than in the bottoms (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>B</mi></msub><mo>≤</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">\hat{x}_B \le \hat{x}_D</annotation></semantics></math></span> is the expected ordering).</li>
 </ol>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mtext>order</mtext></msub><mo>=</mo><mi>max</mi><mo>⁡</mo><mtext> ⁣</mtext><msup><mrow><mo fence="true">(</mo><mn>0</mn><mo separator="true">,</mo><mtext>  </mtext><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>B</mi></msub><mo>−</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>D</mi></msub><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathcal{L}_{\text{order}} = \max\!\left(0,\; \hat{x}_B - \hat{x}_D\right)^2</annotation></semantics></math></span></div>
 <p>The total training loss combines the data loss (quantile loss on <code>x_D</code>, <code>x_B</code> + MSE on the 10-zone temperature profile) with these physics penalties:</p>
@@ -432,7 +489,7 @@
       </div>
 <div class="story-section">
         <div class="prose"><h2 id="datasets-experimental-results">Datasets &amp; Experimental Results</h2>
-<p>Because Columna 4 could not be instrumented while closed, we validated each piece of the stack on the most appropriate dataset—keeping clearly separated what each dataset proves and what it does not:</p>
+<p>Columna 4 was out of service and unavailable for instrumentation, so we evaluated different parts of the prototype using simulation, benchmark runs, data from a separate physical column, and bench telemetry.</p>
 <div class="table-scroll" role="region" aria-label="Datasets &amp;amp; Experimental Results table" tabindex="0">
 <table>
 <thead>
@@ -466,7 +523,7 @@
 </div>
 <h3 id="key-experimental-results">Key Experimental Results</h3>
 <h4 id="1-physics-informed-vs-black-box-on-a-real-distillation-plant-tum-unseen-operating-points">1. Physics-Informed vs. Black-Box on a Real Distillation Plant (TUM Unseen Operating Points)</h4>
-<p>To test whether MESH physics actually helps outside simulation, we trained on three operating points of a real continuous distillation column (<code>OP001</code>, <code>OP006</code>, <code>OP007</code>) and evaluated on <strong>four completely unseen operating points</strong> (<code>OP002–OP005</code>):</p>
+<p>To test whether the physics priors helped outside simulation, we trained on data from three operating points of a physical continuous distillation column (<code>OP001</code>, <code>OP006</code>, <code>OP007</code>) and evaluated on <strong>four held-out operating points</strong> (<code>OP002–OP005</code>).</p>
 <div class="table-scroll" role="region" aria-label="Datasets &amp;amp; Experimental Results table" tabindex="0">
 <table>
 <thead>
@@ -491,9 +548,9 @@
 </tr>
 </tbody></table>
 </div>
-<p>On real lab gas-chromatography (GC) composition samples (only 18 training points → 24 unseen points), adding a hard NRTL VLE penalty reduced thermodynamic VLE violations by <strong>35×</strong> (<code>0.1087</code> → <code>0.0031</code>), while slightly increasing raw GC MAE (<code>4.39 wt%</code> → <code>4.65 wt%</code>). That&#39;s an important real-world lesson: <strong>structural physics priors</strong> strongly improve out-of-distribution generalization, whereas <strong>hard idealized equilibrium penalties</strong> can fight real-world sensor/lab bias.</p>
+<p>On the gas chromatography (GC) composition data, we trained on 18 samples and evaluated on 24 held-out samples. Adding a strong NRTL VLE penalty reduced the equilibrium violation metric by <strong>35×</strong> (<code>0.1087</code> → <code>0.0031</code>) and slightly increased GC MAE (<code>4.39 wt%</code> → <code>4.65 wt%</code>). The temperature observer benefited from structural physics priors in this experiment. The GC comparison shows that improving equilibrium consistency may come at the cost of a larger error against measured composition.</p>
 <h4 id="2-rapid-commissioning-under-plant-fouling-columna-4-sim-to-sim-3-hours-of-data">2. Rapid Commissioning Under Plant Fouling (Columna 4 Sim-to-Sim, 3 Hours of Data)</h4>
-<p>When a real column fouls (simulated as 18% packing fouling, 28 kW heat loss, and ESP32 sensor noise + dropouts), a zero-shot model drifts—and training from scratch on only 3 hours of commissioning data fails completely. Fine-tuning our pretrained MESH-PINN on that same 3-hour shift recovers accuracy fast:</p>
+<p>We simulated fouling, 28 kW of heat loss, and ESP32 sensor noise and dropouts. The packing fouling parameter was 18%. Fine-tuning the pretrained MESH-PINN on three hours of simulated commissioning data reduced errors compared with both the zero-shot model and a GRU trained from scratch on the same data.</p>
 <div class="table-scroll" role="region" aria-label="Datasets &amp;amp; Experimental Results table" tabindex="0">
 <table>
 <thead>
@@ -525,7 +582,7 @@
 </tbody></table>
 </div>
 <h4 id="3-signal-conditioning-on-noisy-esp32-telemetry">3. Signal Conditioning on Noisy ESP32 Telemetry</h4>
-<p>Injecting the empirically measured ESP32 noise profile (including <code>JSN-SR04T</code> <code>0.0</code> echo dropouts and multipath spikes) into the forecasting pipeline shows why hardware conditioning is non-negotiable:</p>
+<p>We added the measured ESP32 noise profile, including <code>JSN-SR04T</code> zero-echo dropouts and multipath spikes, to the benchmark telemetry. Signal conditioning reduced forecasting errors and false alarms relative to the unfiltered noisy stream.</p>
 <div class="table-scroll" role="region" aria-label="Datasets &amp;amp; Experimental Results table" tabindex="0">
 <table>
 <thead>
@@ -557,7 +614,7 @@
 </tbody></table>
 </div>
 <h4 id="4-calibrated-30-minute-uncertainty-tep-held-out-test">4. Calibrated 30-Minute Uncertainty (TEP Held-Out Test)</h4>
-<p>Using Split-Conformal Quantile Regression (<code>CQR</code>) on the 10-step Seq2Seq Quantile GRU, empirical coverage on held-out test runs hits the <strong>80% target</strong> almost dead-on: <strong><code>79.83%</code> overall</strong> (<code>79.79%</code> at <code>t+1</code> with width <code>0.080 °C</code>, <code>79.61%</code> at <code>t+5</code> with <code>0.139 °C</code>, <code>79.92%</code> at <code>t+10</code> with <code>0.178 °C</code>).</p>
+<p>We used split-conformal quantile regression (<code>CQR</code>) with the 10-step sequence-to-sequence quantile GRU. Across held-out test runs, empirical coverage was <strong><code>79.83%</code> overall</strong>, close to the <strong>80% target</strong>. It was <code>79.79%</code> at <code>t+1</code> with a width of <code>0.080 °C</code>, <code>79.61%</code> at <code>t+5</code> with <code>0.139 °C</code>, and <code>79.92%</code> at <code>t+10</code> with <code>0.178 °C</code>.</p>
 <figure class="media-figure animation-figure" data-animation="training">
   <div class="animation-panel">
     <div class="animation-header">
@@ -574,8 +631,8 @@
       </div>
 <div class="story-section">
         <div class="prose"><h2 id="the-operator-interface">The Operator Interface</h2>
-<p>I designed the operator interface around <strong>High-Performance HMI (ISA-101)</strong> principles: light neutral background, minimal visual noise, color reserved strictly for abnormal states and alarms, and clear separation across columns 1–7.</p>
-<p>Key features for the operator:</p>
+<p>I designed the operator interface around <strong>high-performance HMI (ISA-101)</strong> principles. It uses a light, neutral background, reserves color for abnormal states and alarms, and gives each of the seven columns its own view.</p>
+<p>The interface gives operators three views of the process.</p>
 <ul>
 <li><strong>Live Column Profile:</strong> Boundary PT100 readings alongside the soft-sensor&#39;s reconstructed 10-zone temperature profile and estimated distillate/bottoms purity.</li>
 <li><strong>30-Minute Forecast Cone &amp; MPC Advisor:</strong> Calibrated <code>[q10, q50, q90]</code> trajectory with bounded (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>3</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\pm 3\%</annotation></semantics></math></span>) valve recommendations when the band approaches spec limits.</li>
@@ -623,6 +680,22 @@
         updateThemeButton();
         try { localStorage.setItem('mateo-site-theme', page.dataset.theme); } catch {}
       });
+
+      for (const layout of document.querySelectorAll('.sensor-layout')) {
+        const markers = [...layout.querySelectorAll('[data-sensor]')];
+        const photoMarkers = layout.querySelectorAll('[data-photo-sensor]');
+        const details = layout.querySelectorAll('[data-sensor-detail]');
+        function showSensor(sensor) {
+          for (const marker of markers) marker.setAttribute('aria-pressed', marker.dataset.sensor === sensor);
+          for (const marker of photoMarkers) marker.classList.toggle('is-active', marker.dataset.photoSensor === sensor);
+          for (const detail of details) detail.hidden = detail.dataset.sensorDetail !== sensor;
+        }
+        for (const marker of markers) {
+          marker.setAttribute('aria-controls', `sensor-${marker.dataset.sensor}`);
+          marker.addEventListener('click', () => showSensor(marker.dataset.sensor));
+        }
+        showSensor('temperature');
+      }
 
     </script>
     <script type="application/json" id="distillation-animation-data">{"raw":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,901.18,0,0,901.07,0,0,174.41,0,0,174.03,0,174.3,0,0,0,0,0,0,0,173.98,0,0,0,174.05,0,0,173.69,0,0,0,0,174.12,0,0,0,0,0,174.06,0,0,0,899.97,899.2,899.49,900.28,0,0,899.63,899.06,0,0,0,0,0,899.49,899.82,0,899.89,0,0,0,0,0,183.59,0,0,0,0,0,0,0,0,82.41,0,42.16,0,0,0,0,0,21.21,0,0,0,0,22.81,22.29,0,0,0,898.89,898.79,0,31.51,0,0,0,0,0,899.9,0,0,0,899.99,899.22,898.98,0,0,900.28,0,0,0,0,0,900.37,0,0,0,0,899.96,0,0,0,0,0,0,0,899.22,900.16,898.87,899.8,900.52,0,0,0,0,0,899.92,0,0,0,0,0,0,0,0,0,0,0,898.63,0,0,0,0,0,0,0,0,900.23,0,0,0,899.39,0,0,0,0,0,0,898.61,0,897.65,0,0,0,0,0,0,0,0,0,0,901.37,0,0,0,0,0,0,0,900.76,0,0,899.85,0,0,0,899.61,0,0,899.9,900.16,901.59,900.63,0,0,0,0,0,900.08,0,0,0,901.81,900.92,901.54,901.35,0,0,0,900.56,0,0,0,900.09,0,0,898.72,0,0,0,0,0,0,0,0,899.8,0,0,0,0,900.45,899.77,0,0,901.38,0,0,0,0,900.18,901.19,0,899.11,901.57,0,0,900.2,0,0,0,0,0,0,0,899.53,0,0,0,0,0,0,0,0,0,0,0,0,0,899.8,0,0,0,900.33,897.86,900.45,899.58,901.88,900.8,0,0,0,0,899.87,0,900.73,0,0,0,0,898.37],"filtered":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,901.18,901.18,901.18,901.12,901.12,901.12,899.52,899.52,899.52,898.13,898.13,896.84,896.84,896.84,896.84,896.84,896.84,896.84,896.84,896.93,896.93,896.93,896.93,896.99,896.99,896.99,897.03,897.03,897.03,897.03,897.03,897.06,897.06,897.06,897.06,897.06,897.06,897.08,897.08,897.08,897.08,897.96,898.34,898.69,899.17,899.17,899.17,899.31,899.24,899.24,899.24,899.24,899.24,899.24,899.31,899.47,899.47,899.6,899.6,899.6,899.6,899.6,899.6,899.61,899.61,899.61,899.61,899.61,899.61,899.61,899.61,899.61,899.61,899.61,899.62,899.62,899.62,899.62,899.62,899.62,899.62,899.62,899.62,899.62,899.62,899.62,899.63,899.63,899.63,899.63,899.4,899.22,899.22,899.34,899.34,899.34,899.34,899.34,899.34,899.51,899.51,899.51,899.51,899.66,899.52,899.36,899.36,899.36,899.64,899.64,899.64,899.64,899.64,899.64,899.86,899.86,899.86,899.86,899.86,899.89,899.89,899.89,899.89,899.89,899.89,899.89,899.89,899.69,899.83,899.54,899.62,899.89,899.89,899.89,899.89,899.89,899.89,899.9,899.9,899.9,899.9,899.9,899.9,899.9,899.9,899.9,899.9,899.9,899.9,899.51,899.51,899.51,899.51,899.51,899.51,899.51,899.51,899.51,899.73,899.73,899.73,899.73,899.63,899.63,899.63,899.63,899.63,899.63,899.63,899.32,899.32,898.81,898.81,898.81,898.81,898.81,898.81,898.81,898.81,898.81,898.81,898.81,899.59,899.59,899.59,899.59,899.59,899.59,899.59,899.59,899.95,899.95,899.95,899.92,899.92,899.92,899.92,899.82,899.82,899.82,899.85,899.94,900.44,900.5,900.5,900.5,900.5,900.5,900.5,900.37,900.37,900.37,900.37,900.81,900.84,901.06,901.15,901.15,901.15,901.15,900.97,900.97,900.97,900.97,900.7,900.7,900.7,900.1,900.1,900.1,900.1,900.1,900.1,900.1,900.1,900.1,900.01,900.01,900.01,900.01,900.01,900.14,900.03,900.03,900.03,900.44,900.44,900.44,900.44,900.44,900.36,900.61,900.61,900.16,900.59,900.59,900.59,900.47,900.47,900.47,900.47,900.47,900.47,900.47,900.47,900.18,900.18,900.18,900.18,900.18,900.18,900.18,900.18,900.18,900.18,900.18,900.18,900.18,900.18,900.07,900.07,900.07,900.07,900.15,899.45,899.75,899.7,900.36,900.5,900.5,900.5,900.5,900.5,900.31,900.31,900.44,900.44,900.44,900.44,900.44,899.81],"rejected":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,true,true,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,true,true,false,false,true,true,true,true,true,false,false,true,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,true,true,true,true,true,true,true,false,true,true,true,false,false,false,true,true,false,true,true,true,true,true,false,true,true,true,true,false,true,true,true,true,true,true,true,false,false,false,false,false,true,true,true,true,true,false,true,true,true,true,true,true,true,true,true,true,true,false,true,true,true,true,true,true,true,true,false,true,true,true,false,true,true,true,true,true,true,false,true,false,true,true,true,true,true,true,true,true,true,true,false,true,true,true,true,true,true,true,false,true,true,false,true,true,true,false,true,true,false,false,false,false,true,true,true,true,true,false,true,true,true,false,false,false,false,true,true,true,false,true,true,true,false,true,true,false,true,true,true,true,true,true,true,true,false,true,true,true,true,false,false,true,true,false,true,true,true,true,false,false,true,false,false,true,true,false,true,true,true,true,true,true,true,false,true,true,true,true,true,true,true,true,true,true,true,true,true,false,true,true,true,false,false,false,false,false,false,true,true,true,true,false,true,false,true,true,true,true,false],"estimatedProfile":[79.5949769463835,87.18448284180847,91.3798444736527,92.87040826518007,93.21090160700402,93.07514829583899,92.51523689095205,96.11412763983371,99.42598497386075,101.60237796345709],"referenceProfile":[79.34368669474627,87.15429454335512,91.4216283994639,92.88890657109675,93.39575745861164,93.65609663702962,92.4580496195937,96.35268531427091,99.526070087074,101.610081617572],"distillate":0.7629157900810242,"bottoms":0.00747198611497879,"window":[[0.9262,0.0982,-1.1238,-1.302,0.6331,-0.6826,1.0252],[0.9517,0.2482,-0.6216,-1.1365,0.3094,-0.5597,1.1654],[0.9465,0.3056,-0.4878,-1.14,0.2583,-0.4107,1.1653],[0.9205,0.3066,-0.6053,-1.3195,0.206,-0.388,1.4031],[0.9229,0.3864,-0.3901,-1.5848,0.2341,-0.6179,1.5723],[0.9231,0.4324,-0.2055,-1.8776,0.3327,-0.7511,1.5623],[0.9895,0.6688,0.764,-1.7691,0.7992,-0.7214,1.5757],[0.9391,0.5138,0.3345,-1.4322,0.8519,-0.8641,1.546],[0.8976,0.4048,0.0154,-0.8797,0.8618,-0.5036,1.87],[0.8321,0.2477,-0.5806,-0.9388,0.7892,-0.4467,1.663],[0.8366,0.3364,-0.3542,-0.5928,0.7159,-0.147,1.1056],[0.897,0.6231,0.5069,-0.2533,0.4546,0.345,1.4569],[0.866,0.6268,0.257,-0.0863,-0.0003,0.34,1.6242],[0.8387,0.6346,0.0206,-0.3528,-0.2054,0.1399,1.0921],[0.822,0.6585,-0.1504,-0.2547,-0.3853,0.3232,1.0529]],"equilibrium":{"fraction":0.6768386048042054,"temperature":80.53524676906702,"pressure":1.1063292599999999},"pressureExample":{"temperature":72.24940898774825,"pressure":1.1057275428411641}}</script>
