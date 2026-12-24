@@ -57,8 +57,6 @@
       .hero-image { object-fit: cover; object-position: 53% center; }
       .hero::after { content: ''; background: radial-gradient(ellipse at center, rgba(12, 12, 12, .34), rgba(12, 12, 12, .06)); }
       .hero h1 { width: min(100%, 1160px); margin: 0; font: 400 clamp(1.9rem, 5.5vw, 5.25rem)/1.15 var(--display-font); letter-spacing: .14em; text-align: center; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .34); }
-      .site-visit { width: min(100% - 56px, 950px); margin: clamp(2rem, 5vw, 4rem) auto 0; }
-      .site-visit img { width: 100%; border-radius: 2px; }
       .lead-in { margin: 0 0 2rem; padding-bottom: 1.65rem; border-bottom: 1px solid var(--line); }
       .prose .lede { max-width: 66ch; margin: 0 0 .85rem; font-size: clamp(1.12rem, 2vw, 1.45rem); line-height: 1.55; }
       .hero-links { color: var(--secondary); font-size: .83rem; overflow-wrap: anywhere; }
@@ -158,9 +156,6 @@
       @media (max-width: 360px) {
         .contents ul { grid-template-columns: 1fr; }
       }
-      @media (max-width: 540px) {
-        .site-visit { width: calc(100% - 36px); }
-      }
       @container (max-width: 435px) {
         .sensor-views { grid-template-columns: minmax(0, 1fr); }
       }
@@ -188,10 +183,6 @@
           <img class="hero-image" src="./media/cover-process-drawing.png" alt="" width="1238" height="446" fetchpriority="high">
           <h1 id="article-title">Building a Digital Twin for a Chemical Distillation Plant</h1>
         </header>
-        <figure class="site-visit">
-          <img src="./media/chemical-plant-3.jpg" alt="Mateo standing beside the distillation equipment on a plant platform" width="1024" height="768" loading="lazy" decoding="async">
-          <figcaption>On the distillation column platform during a site visit.</figcaption>
-        </figure>
         <div class="reading-layout">
           <nav class="contents" aria-labelledby="contents-title">
             <h2 id="contents-title">On this page</h2>
@@ -211,8 +202,12 @@
 <p>Seeing how telemetry is used in nuclear power plants and in Formula 1 digital twins made me think that real-time data could help operators make safer, more efficient decisions about key process variables. Higher product purity could also help the plant meet specifications for higher-value materials, open new product lines, and use some of its idle equipment.</p>
 <p>We designed the prototype as a decision-support interface because of safety and regulatory requirements. We trained and evaluated its models using real and synthetic data while Columna 4 remained out of service. The prototype has yet to be installed at the plant. Here’s how I approached the distillation model, the optimization problem, the sensor hardware, and the machine learning system.</p></div>
         <div class="section-media"><figure>
+        <img src="./media/chemical-plant-3.jpg" alt="Mateo standing beside the distillation equipment on a plant platform" width="1024" height="768" loading="lazy" decoding="async">
+        <figcaption>On the distillation column platform during a site visit.</figcaption>
+      </figure>
+<figure>
         <img src="./media/plant-overview.jpg" alt="Black-and-white view of the distillation tower and surrounding solvent tanks" width="1280" height="960" loading="lazy" decoding="async">
-        <figcaption>The plant recovers solvents from mixtures such as methanol and toluene. The Columna 4 model in this post uses a nominal feed of 30% methanol and 70% water by mass, yielding a methanol-rich distillate and water-rich bottoms.</figcaption>
+        <figcaption>The plant recovers solvents from mixtures such as methanol and toluene. Our model uses a nominal feed of 30% methanol and 70% water by mass, yielding a methanol-rich distillate and water-rich bottoms.</figcaption>
       </figure></div>
       </div>
 <div class="story-section">
