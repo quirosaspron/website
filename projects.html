@@ -41,7 +41,7 @@
         padding: 12px max(18px, calc((100vw - 1100px) / 2));
         border-bottom: 1px solid var(--line);
       }
-      .site-name { font: 400 18px/1 var(--display-font); letter-spacing: .2em; text-transform: uppercase; }
+      .site-name { font: 400 18px/1 var(--display-font); letter-spacing: .27em; text-transform: uppercase; }
       .header-actions { display: flex; align-items: center; gap: 14px; }
       .nav-link { color: var(--secondary); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
       .theme-button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 16px; cursor: pointer; }
@@ -61,7 +61,33 @@
       .project-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
       .project-link h2 { margin: 0; font: 400 clamp(1rem, 2.6vw, 2.15rem)/1.2 var(--display-font); letter-spacing: .08em; }
       .project-photo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-      .project-arrow { font-size: 1.2rem; }
+      .project-arrow {
+        position: relative;
+        display: block;
+        width: 14px;
+        height: 14px;
+        transform: rotate(-45deg);
+      }
+      .project-arrow::before,
+      .project-arrow::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+      }
+      .project-arrow::before {
+        left: 1px;
+        right: 1px;
+        border-top: 1.5px solid currentColor;
+        transform: translateY(-50%);
+      }
+      .project-arrow::after {
+        right: 2px;
+        width: 6px;
+        height: 6px;
+        border-top: 1.5px solid currentColor;
+        border-right: 1.5px solid currentColor;
+        transform: translateY(-50%) rotate(45deg);
+      }
       @media (min-width: 721px) {
         .project-link {
           grid-template-columns: 50% 10% 27% minmax(0, 1fr);
@@ -71,7 +97,7 @@
         .project-arrow { justify-self: end; }
       }
       @media (max-width: 720px) {
-        .site-name { font-size: 13px; letter-spacing: .13em; }
+        .site-name { font-size: 13px; letter-spacing: .2em; }
         h1 { letter-spacing: .18em; }
       }
     </style>
@@ -91,7 +117,7 @@
         <a class="project-link" href="./distillation/index.html">
           <h2>DIGITAL TWIN FOR CHEMICAL DISTILLATION PLANT</h2>
           <img class="project-photo" src="./assets/chemical-plant-1.jpg" alt="" decoding="async">
-          <span class="project-arrow" aria-hidden="true">↗</span>
+          <span class="project-arrow" aria-hidden="true"></span>
         </a>
       </div>
     </main>
