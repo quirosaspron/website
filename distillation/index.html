@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       :root {
+        --header-height: 74px;
         color-scheme: light;
         --background: #f7f7f2;
         --foreground: #151515;
@@ -43,35 +44,44 @@
       .skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 5; padding: .35em .65em; background: var(--background); transform: translateY(-170%); }
       .skip-link:focus { transform: none; }
       .site-header { border-bottom: 1px solid var(--line); }
-      .site-header-inner, main, .site-footer { width: min(1100px, 100% - 56px); margin: 0 auto; }
-      .site-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 74px; }
+      .site-header-inner, .site-footer { width: min(1100px, 100% - 56px); margin: 0 auto; }
+      .site-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--header-height); }
       .site-name { font: 400 18px/1.2 var(--display-font); letter-spacing: .2em; text-decoration: none; text-transform: uppercase; }
       .header-actions { display: flex; align-items: center; gap: 22px; }
       .back-link, .site-footer { color: var(--secondary); font-size: .69rem; letter-spacing: .08em; text-transform: uppercase; }
       .back-link { text-decoration: none; white-space: nowrap; }
       .back-link:hover, .site-footer a:hover { color: var(--foreground); }
       .theme-button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: inherit; font: 1.05rem/1 var(--ui-font); cursor: pointer; }
-      .hero { margin: clamp(2.75rem, 8vw, 6rem) 0 0; }
-      .article-status { margin: 0 0 .85rem; color: var(--secondary); font-size: .7rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
-      .hero h1 { max-width: 19ch; margin: 0; font: 400 clamp(2.25rem, 6.3vw, 5.2rem)/1.03 var(--display-font); letter-spacing: -.035em; text-wrap: balance; }
-      .lede { max-width: 65ch; margin: 1.45rem 0 2rem; font-size: clamp(1rem, 1.55vw, 1.2rem); line-height: 1.6; color: var(--secondary); }
-      .hero-links { margin: -.9rem 0 1.75rem; color: var(--secondary); font-size: .83rem; overflow-wrap: anywhere; }
+      .hero { position: relative; isolation: isolate; display: grid; place-items: center; min-height: calc(100svh - var(--header-height)); padding: 3rem clamp(1rem, 6vw, 7rem); overflow: clip; color: #f7f6f0; background: #30302f; }
+      .hero-image, .hero::after { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+      .hero-image { object-fit: cover; object-position: 53% center; }
+      .hero::after { content: ''; background: radial-gradient(ellipse at center, rgba(12, 12, 12, .34), rgba(12, 12, 12, .06)); }
+      .hero h1 { width: min(100%, 1160px); margin: 0; font: 400 clamp(1.9rem, 5.5vw, 5.25rem)/1.15 var(--display-font); letter-spacing: .14em; text-align: center; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .34); }
+      .lead-in { margin: 0 0 2rem; padding-bottom: 1.65rem; border-bottom: 1px solid var(--line); }
+      .prose .lede { max-width: 66ch; margin: 0 0 .85rem; font-size: clamp(1.12rem, 2vw, 1.45rem); line-height: 1.55; }
+      .hero-links { color: var(--secondary); font-size: .83rem; overflow-wrap: anywhere; }
       .hero-links p { margin: 0; }
       figure { margin: 1.7rem 0; }
-      .cover { margin: 0; }
-      .cover img { object-fit: cover; object-position: center 9%; width: 100%; aspect-ratio: 2.3; border-radius: 2px; }
       img, video { display: block; max-width: 100%; height: auto; }
       figcaption { margin-top: .55rem; color: var(--secondary); font-size: .81rem; line-height: 1.5; }
-      .reading-layout { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 700px); justify-content: space-between; gap: clamp(2rem, 5vw, 5rem); align-items: start; border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 2.25rem; }
+      .reading-layout { width: min(100% - 56px, 1320px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(1.8rem, 3vw, 3.25rem); padding: clamp(2.6rem, 6vw, 5.2rem) 0 0; }
       .contents { position: sticky; top: 1.5rem; }
       .contents h2 { margin: 0 0 .8rem; color: var(--secondary); font: 600 .7rem/1.4 var(--ui-font); letter-spacing: .09em; text-transform: uppercase; }
       .contents ul { list-style: none; margin: 0; padding: 0; }
       .contents a { display: block; padding: .43rem 0; color: var(--secondary); font-size: .82rem; line-height: 1.45; text-decoration: none; }
       .contents a:hover, .contents a:focus-visible { color: var(--foreground); text-decoration: underline; }
+      .article-content { min-width: 0; }
+      .story-section { display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 258px); justify-content: space-between; column-gap: clamp(1.45rem, 4vw, 3.7rem); align-items: start; }
+      .story-section + .story-section { margin-top: 2.65rem; padding-top: 1.45rem; border-top: 1px solid var(--line); }
+      .story-section.continued { margin-top: 1.05rem; padding-top: 0; border: 0; }
+      .section-media { display: grid; gap: 1.25rem; min-width: 0; }
+      .section-media figure { margin: 0; }
+      .section-media img { width: 100%; border-radius: 2px; }
+      .section-media figcaption { font-size: .76rem; line-height: 1.55; }
       .prose { min-width: 0; overflow-wrap: break-word; }
       .prose > :first-child { margin-top: 0; }
       .prose h2, .prose h3, .prose h4 { scroll-margin-top: .25em; }
-      .prose h2 { border-top: 1px solid var(--line); margin: 3.2rem 0 .85rem; padding-top: 1.2rem; font: 400 clamp(1.85rem, 4vw, 2.7rem)/1.16 var(--display-font); letter-spacing: -.025em; text-wrap: balance; }
+      .prose h2 { margin: 0 0 .85rem; font: 400 clamp(1.85rem, 4vw, 2.7rem)/1.16 var(--display-font); letter-spacing: -.025em; text-wrap: balance; }
       .prose h3 { margin: 2rem 0 .65rem; font: 600 clamp(1.12rem, 2.5vw, 1.4rem)/1.3 var(--ui-font); letter-spacing: -.02em; }
       .prose h4 { margin: 1.7rem 0 .5rem; font: 650 1.02rem/1.4 var(--ui-font); }
       .prose p { margin: 0 0 1.1rem; }
@@ -102,15 +112,23 @@
       .pending-media p { margin: 0; }
       .site-footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; margin-top: 3.5rem; }
       .site-footer a { text-decoration: none; }
-      @media (max-width: 760px) {
-        .site-header-inner, main, .site-footer { width: calc(100% - 36px); }
-        .site-header-inner { min-height: 68px; }
-        .site-name { font-size: 13px; letter-spacing: .13em; }
-        .header-actions { gap: 12px; }
-        .cover img { aspect-ratio: 1.5; }
-        .reading-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; margin-top: 1.8rem; padding-top: 1.35rem; }
+      @media (min-width: 1100px) {
+        .reading-layout { grid-template-columns: 154px minmax(0, 1fr); }
+      }
+      @media (max-width: 1099px) {
         .contents { position: static; border-bottom: 1px solid var(--line); padding-bottom: 1.15rem; }
         .contents ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+      }
+      @media (max-width: 700px) {
+        :root { --header-height: 68px; }
+        .site-header-inner, .reading-layout, .site-footer { width: calc(100% - 36px); }
+        .site-name { font-size: 13px; letter-spacing: .13em; }
+        .header-actions { gap: 12px; }
+        .hero h1 { letter-spacing: .11em; }
+        .story-section { grid-template-columns: minmax(0, 1fr); row-gap: .95rem; }
+        .section-media { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .65rem; }
+        .section-media figure:only-child { grid-column: span 2; }
+        .section-media figure:only-child img { max-height: 290px; object-fit: contain; object-position: left; }
       }
       @media (max-width: 360px) {
         .contents ul { grid-template-columns: 1fr; }
@@ -136,14 +154,8 @@
     <main>
       <article aria-labelledby="article-title">
         <header class="hero">
-          <p class="article-status">Work in progress</p>
+          <img class="hero-image" src="./media/cover-process-drawing.png" alt="" width="1238" height="446" fetchpriority="high">
           <h1 id="article-title">Building a Digital Twin for a Chemical Distillation Plant</h1>
-          <p class="lede">I built a commissioned digital-twin prototype for a chemical plant, spanning sensor hardware, process modeling, a physics-informed neural network and evaluation, and a recommendation interface for operators.</p>
-          <div class="hero-links"><p><strong>Code &amp; benchmarks:</strong> <a href="https://github.com/quirosaspron/chemical-plant-digital-twin">github.com/quirosaspron/chemical-plant-digital-twin</a></p></div>
-          <figure class="cover">
-            <img src="./media/chemical-plant-1.jpg" alt="Elevated view of distillation towers, tanks, and pipework at the chemical plant" width="1280" height="960" fetchpriority="high">
-            <figcaption>The distillation plant during a site visit.</figcaption>
-          </figure>
         </header>
         <div class="reading-layout">
           <nav class="contents" aria-labelledby="contents-title">
@@ -158,10 +170,17 @@
               <li><a href="#source-code-references">Source Code &amp; References</a></li>
             </ul>
           </nav>
-          <div class="prose" id="article-text" tabindex="-1">
-<p>This project started because I wanted to do an ML project that solved a real problem. Most of my ML projects so far had been limited to the world of bits, but now was the time to get into the world of atoms. And I did it in a big way by getting into industrial AI. The reason why I saw an opportunity to make an outsized impact for this chemical distillation plant was talking to the operators and managers of this plant in my visits there and understanding their problems. This chemical plant only used analog sensors, some of them were on the top of 20 meter towers, that operators had to climb by ladder. So not only was it dangerous for the operators that work in 24/7 shifts, it was so impractical that sometimes they did not even record any data. Seeing how telemetry was so important in critical systems like nuclear power plants or even in optimizing and using digital twins in F1 made me convinced that we could make the operation more efficient and safe if we used real-time data to make recommendations to the operators on the key decision variables. Improving the efficiency here is not an incremental improvement. Saving money on operations costs is one benefit, but being able to increase the purity and quality of the product could open new product lines and quality requirements for high-value materials and allow the plant to use some of its most expensive equipment sitting idle.</p>
-<p>Due to regulations and safety considerations, our first solution is not an automated or autonomous system, but rather an interface that any operator can read and make better-informed decisions. I will explain briefly the way chemical distillation works, our optimization problem setup, the sensors installation, and how the machine learning system was trained. This digital twin has not yet been installed in the chemical plant for regulatory reasons, but it has been trained using real and synthetic data and is ready for action. Let&#39;s start.</p>
-<h2 id="how-distillation-works">How Distillation Works</h2>
+          <div class="article-content" id="article-text" tabindex="-1">
+<div class="story-section">
+        <div class="prose"><div class="lead-in"><p class="lede">I built a commissioned digital-twin prototype for a chemical plant, spanning sensor hardware, process modeling, a physics-informed neural network, and a recommendation system for on-site operators with an interface designed around ISA-101.</p><div class="hero-links"><p><strong>Code &amp; benchmarks:</strong> <a href="https://github.com/quirosaspron/chemical-plant-digital-twin">github.com/quirosaspron/chemical-plant-digital-twin</a></p></div></div><p>This project started because I wanted to do an ML project that solved a real problem. Most of my ML projects so far had been limited to the world of bits, but now was the time to get into the world of atoms. And I did it in a big way by getting into industrial AI. The reason why I saw an opportunity to make an outsized impact for this chemical distillation plant was talking to the operators and managers of this plant in my visits there and understanding their problems. This chemical plant only used analog sensors, some of them were on the top of 20 meter towers, that operators had to climb by ladder. So not only was it dangerous for the operators that work in 24/7 shifts, it was so impractical that sometimes they did not even record any data. Seeing how telemetry was so important in critical systems like nuclear power plants or even in optimizing and using digital twins in F1 made me convinced that we could make the operation more efficient and safe if we used real-time data to make recommendations to the operators on the key decision variables. Improving the efficiency here is not an incremental improvement. Saving money on operations costs is one benefit, but being able to increase the purity and quality of the product could open new product lines and quality requirements for high-value materials and allow the plant to use some of its most expensive equipment sitting idle.</p>
+<p>Due to regulations and safety considerations, our first solution is not an automated or autonomous system, but rather an interface that any operator can read and make better-informed decisions. I will explain briefly the way chemical distillation works, our optimization problem setup, the sensors installation, and how the machine learning system was trained. This digital twin has not yet been installed in the chemical plant for regulatory reasons, but it has been trained using real and synthetic data and is ready for action. Let&#39;s start.</p></div>
+        <div class="section-media"><figure>
+        <img src="./media/plant-overview.jpg" alt="Black-and-white view of the distillation tower and surrounding solvent tanks" width="1280" height="960" loading="lazy" decoding="async">
+        <figcaption>The plant recovers solvents from mixtures such as methanol and toluene. The Columna 4 model in this post uses a nominal feed of 30% methanol and 70% water by mass, yielding a methanol-rich distillate and water-rich bottoms.</figcaption>
+      </figure></div>
+      </div>
+<div class="story-section">
+        <div class="prose"><h2 id="how-distillation-works">How Distillation Works</h2>
 <p>Distillation is one of the most fundamental and energy-intensive stages in making chemical products—from oil refineries to making solvents in this case. And it is a very simple (but not easy) process. The goal of distillation is to separate a chemical mixture into different components; the better you separate them, the more pure it is. The way you do that is you take advantage of the difference in the boiling points with a distillation column.</p>
 <h3 id="what-is-a-distillation-column-and-how-does-it-work">What Is a Distillation Column and How Does It Work?</h3>
 <p>It is a tower used to separate liquid mixtures into individual components or &quot;fractions&quot; based on their different boiling points. It achieves this through a continuous, repeated cycle of vaporization and condensation, eventually yielding highly purified substances. The inputs an operator can have are heating the column with the flow rate of hot oil (reboiler duty), adjusting the pressure/vacuum of the column, or changing the rate of flow of the incoming feed. The objective is to keep the temperature at the top of the column as close as possible to the boiling point temperature of the compound that you want to separate, and we want to use the least amount of energy to do so.</p>
@@ -174,8 +193,16 @@
     <canvas role="img" aria-labelledby="animation-title-tower" aria-describedby="animation-caption-tower" hidden></canvas>
   </div>
   <figcaption id="animation-caption-tower">The two PT100s measure the endpoints. The GRU estimates ten internal temperatures and both product purities. The open circles show the reference profile from the same simulated run.</figcaption>
-</figure>
-<h2 id="optimization-problem-setup">Optimization Problem Setup</h2>
+</figure></div>
+        <div class="section-media"><figure>
+        <img src="./media/distillation-tower.jpg" alt="" width="1020" height="1373" loading="lazy" decoding="async">
+      </figure>
+<figure>
+        <img src="./media/process-sketch.png" alt="" width="1238" height="793" loading="lazy" decoding="async">
+      </figure></div>
+      </div>
+<div class="story-section">
+        <div class="prose"><h2 id="optimization-problem-setup">Optimization Problem Setup</h2>
 <p>For our Methanol–Water separation column (<strong>Columna 4</strong>, nominal feed 30 wt% MeOH / 70 wt% H₂O at ~1.35 psig), the core operational trade-off is minimizing reboiler energy while keeping overhead temperature and purity inside specification:</p>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><msub><mi>u</mi><mrow><mi>t</mi><mo>:</mo><mi>t</mi><mo>+</mo><mi>H</mi></mrow></msub></munder><mtext>  </mtext><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><msub><mi>w</mi><mtext>track</mtext></msub><msup><mrow><mo fence="true">(</mo><msub><mover accent="true"><mi>q</mi><mo>^</mo></mover><mn>50</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>T</mi><mtext>sp</mtext></msub><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>+</mo><msub><mi>w</mi><mtext>risk</mtext></msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msub><mover accent="true"><mi>q</mi><mo>^</mo></mover><mn>90</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>T</mi><mi>max</mi><mo>⁡</mo></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="4.5em"/><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msub><mi>T</mi><mi>min</mi><mo>⁡</mo></msub><mo>−</mo><msub><mover accent="true"><mi>q</mi><mo>^</mo></mover><mn>10</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>+</mo><msub><mi>w</mi><mtext>slew</mtext></msub><mi mathvariant="normal">∥</mi><mi mathvariant="normal">Δ</mi><msub><mi>u</mi><mi>k</mi></msub><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \min_{u_{t:t+H}} \; \sum_{k=1}^{H} \big[ &amp; w_{\text{track}} \left(\hat{q}_{50}(t+k) - T_{\text{sp}}\right)^2 \\
@@ -196,8 +223,13 @@
     <canvas role="img" aria-labelledby="animation-title-forecast" aria-describedby="animation-caption-forecast" hidden></canvas>
   </div>
   <figcaption id="animation-caption-forecast">The interval widths come from the held-out Tennessee Eastman tests. The drift and the response to the illustrative valve plan are schematic.</figcaption>
-</figure>
-<h2 id="sensor-hardware-signal-conditioning">Sensor Hardware &amp; Signal Conditioning</h2>
+</figure></div>
+        <div class="section-media"><figure>
+        <img src="./media/column-dimension-sketch.png" alt="" width="658" height="822" loading="lazy" decoding="async">
+      </figure></div>
+      </div>
+<div class="story-section">
+        <div class="prose"><h2 id="sensor-hardware-signal-conditioning">Sensor Hardware &amp; Signal Conditioning</h2>
 <p>The key variables that we need to track are the feed flow rate, oil/reboiler flow rate, temperature at different heights of the column, the tank levels, and pressure inside the column. To track these data points we used the following sensors with ESP32 microcontrollers over MQTT:</p>
 <div class="table-scroll" role="region" aria-label="Sensor Hardware &amp;amp; Signal Conditioning table" tabindex="0">
 <table>
@@ -235,10 +267,6 @@
 </tr>
 </tbody></table>
 </div>
-<figure class="media-figure">
-  <img src="./media/chemical-plant-2.jpg" alt="Mateo soldering electronics for the chemical plant project" width="833" height="699" loading="lazy" decoding="async">
-  <figcaption>Soldering electronics for the sensor prototype.</figcaption>
-</figure>
 <p>I had never worked with hardware before, and I had to learn how ESP32 communication works over MQTT, how to solder electronics, and how to reduce the noise from the sensors using Kalman filters.</p>
 <p>In practice, a Kalman filter alone gets pulled off track by <code>0.0</code> echo dropouts and acoustic spikes, so we built a 4-stage conditioning pipeline (<code>ScalarKalmanFilter</code> in <code>signal_processing.py</code>):</p>
 <ol>
@@ -256,8 +284,16 @@
     <canvas role="img" aria-labelledby="animation-title-filter" aria-describedby="animation-caption-filter" hidden></canvas>
   </div>
   <figcaption id="animation-caption-filter">In the home bench log, 233 of 315 readings were zero echoes. After the first valid echo, the conditioned estimate stayed between 896 and 902 mm.</figcaption>
-</figure>
-<h2 id="teaching-a-neural-network-to-predict-and-optimize">Teaching a Neural Network to Predict and Optimize</h2>
+</figure></div>
+        <div class="section-media"><figure>
+        <img src="./media/esp32-assembly.jpg" alt="" width="833" height="699" loading="lazy" decoding="async">
+      </figure>
+<figure>
+        <img src="./media/equipment-layout-sketch.png" alt="" width="645" height="805" loading="lazy" decoding="async">
+      </figure></div>
+      </div>
+<div class="story-section">
+        <div class="prose"><h2 id="teaching-a-neural-network-to-predict-and-optimize">Teaching a Neural Network to Predict and Optimize</h2>
 <p>So the way we&#39;re going to solve this optimization problem is using a neural network, specifically a <strong>physics-informed GRU</strong>.</p>
 <h3 id="why-a-gru-and-why-physics-informed">Why a GRU, and Why Physics-Informed?</h3>
 <p>A <strong>GRU (Gated Recurrent Unit)</strong> is a recurrent neural network designed for time-series data. Unlike a simple feedforward network that only sees one snapshot at a time, a GRU maintains an internal hidden state that remembers recent thermal inertia, feed changes, and valve moves over a rolling window (15–20 steps).</p>
@@ -273,8 +309,10 @@
     <canvas role="img" aria-labelledby="animation-title-sensor" aria-describedby="animation-caption-sensor" hidden></canvas>
   </div>
   <figcaption id="animation-caption-sensor">The 15 columns are consecutive simulated readings across seven standardized inputs. The GRU uses the window to estimate both methanol mass fractions and the ten zone temperatures.</figcaption>
-</figure>
-<h3 id="tray-based-column-discrete-model">Tray-Based Column (Discrete Model)</h3>
+</figure></div>
+      </div>
+<div class="story-section continued">
+        <div class="prose"><h3 id="tray-based-column-discrete-model">Tray-Based Column (Discrete Model)</h3>
 <p>In a tray-based configuration, the column is modeled as a series of discrete stages divided by physical trays. The separation occurs because the less volatile components remain primarily in the liquid phase, while the more volatile components (those with lower boiling points) preferentially enter the vapor phase. Each tray is modeled with index <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, where liquid flows from the tray above (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j-1</annotation></semantics></math></span>) and vapor rises from the tray below (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j+1</annotation></semantics></math></span>).</p>
 <figure class="media-figure animation-figure" data-animation="stage">
   <div class="animation-panel">
@@ -312,8 +350,13 @@
 <h4 id="-h-heat-balance-conservation-of-energy">(H) Heat Balance (Conservation of Energy)</h4>
 <p>The first law of thermodynamics requires that energy be conserved within the stage. This includes energy from the feed, input streams, output streams, and external heat <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">Q_j</annotation></semantics></math></span> applied to the tray:</p>
 <div class="math-display" tabindex="0" role="region" aria-label="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mo stretchy="false">(</mo><msub><mi>M</mi><mi>j</mi></msub><msub><mi>H</mi><mrow><mi>L</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>F</mi><mi>j</mi></msub><msub><mi>H</mi><mrow><mi>F</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>L</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mi>H</mi><mrow><mi>L</mi><mo separator="true">,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>V</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>H</mi><mrow><mi>V</mi><mo separator="true">,</mo><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mo stretchy="false">(</mo><msub><mi>L</mi><mi>j</mi></msub><msub><mi>H</mi><mrow><mi>L</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>V</mi><mi>j</mi></msub><msub><mi>H</mi><mrow><mi>V</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>Q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\frac{d(M_j H_{L,j})}{dt} = F_j H_{F,j} + L_{j-1} H_{L,j-1} + V_{j+1} H_{V,j+1} - (L_j H_{L,j} + V_j H_{V,j}) + Q_j</annotation></semantics></math></span></div>
-<p>In this expression, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>L</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{L,j}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>V</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{V,j}</annotation></semantics></math></span> are the molar enthalpies of the liquid and vapor phases, respectively.</p>
-<h3 id="packed-column-continuous-model">Packed Column (Continuous Model)</h3>
+<p>In this expression, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>L</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{L,j}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>V</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{V,j}</annotation></semantics></math></span> are the molar enthalpies of the liquid and vapor phases, respectively.</p></div>
+        <div class="section-media"><figure>
+        <img src="./media/column-section-sketch.png" alt="" width="571" height="818" loading="lazy" decoding="async">
+      </figure></div>
+      </div>
+<div class="story-section continued">
+        <div class="prose"><h3 id="packed-column-continuous-model">Packed Column (Continuous Model)</h3>
 <p>In a packed column, contact between phases occurs continuously along the height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> rather than at discrete points. We define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(z)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(z)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x_i(z)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y_i(z)</annotation></semantics></math></span> as the molar flow rates and compositions at any given height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span>.</p>
 <figure class="media-figure">
   <img src="https://www.chemicalpackings.com/uploads/20241011/how-structured-packing-works.jpg" alt="How structured packing works" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden = true">
@@ -336,8 +379,16 @@
 <p>Vapor has a very low density compared to the liquid, even though most of the column is filled with vapor. Most of the moles are in liquid form. And also, vapor has a higher velocity compared to liquid. Because of this combination of lower density and higher velocity, the accumulation of mass in the vapor phase over time is virtually zero.</p>
 <p>Why is this simplification done? To avoid numerical stiffness. Numerical stiffness comes when the system is evolving slowly, but you still need to track tiny changes in the system. This makes the solution take a very long time to compute. Stiffness comes when you have very different time scales, meaning you have a very slow-moving component and another very fast-moving component in your system. So to sum it up, you need to take lots of steps to get to the solution, but in a stiff system you can only take small steps. A way to avoid this is, if it makes sense, to ignore the precision in one of those components.</p>
 <p>What is the physical implication of this? Changes in the heat at the bottom reflect instantly on the vapor at the top. Realistically, changes take some time to reflect. But for processes that take hours, a simplification in a 30-second change is not that relevant.</p>
-<p>Mathematically this changes the differential equation into an algebraic equation. This makes the system less stiff and allows your steps to be larger. Instead of calculating every millisecond, the solver can step forward by seconds or even minutes.</p>
-<h3 id="spatial-discretization-and-pinn-loss-function">Spatial Discretization and PINN Loss Function</h3>
+<p>Mathematically this changes the differential equation into an algebraic equation. This makes the system less stiff and allows your steps to be larger. Instead of calculating every millisecond, the solver can step forward by seconds or even minutes.</p></div>
+        <div class="section-media"><figure>
+        <img src="./media/upper-column-sketch.png" alt="" width="592" height="653" loading="lazy" decoding="async">
+      </figure>
+<figure>
+        <img src="./media/lower-column-sketch.png" alt="" width="580" height="742" loading="lazy" decoding="async">
+      </figure></div>
+      </div>
+<div class="story-section continued">
+        <div class="prose"><h3 id="spatial-discretization-and-pinn-loss-function">Spatial Discretization and PINN Loss Function</h3>
 <p>To solve the system of PDEs numerically, the spatial derivative <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi mathvariant="normal">∂</mi><mrow><mi mathvariant="normal">∂</mi><mi>z</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\partial}{\partial z}</annotation></semantics></math></span> is discretized using finite differences, which converts the PDEs into a set of ordinary differential equations (ODEs) in time. Dividing the height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span> into <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> segments of width <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>=</mo><mi>Z</mi><mi mathvariant="normal">/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">\Delta z = Z/N</annotation></semantics></math></span>, each pseudo-stage <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> is treated as a discrete tray.</p>
 <h4 id="discretized-odes-for-pseudo-stages">Discretized ODEs for Pseudo-Stages</h4>
 <p>Applying the finite difference approximation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>z</mi></mrow></mfrac><mo fence="true">∣</mo></mrow><mi>k</mi></msub><mo>≈</mo><mfrac><mrow><msub><mi>f</mi><mi>k</mi></msub><mo>−</mo><msub><mi>f</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>z</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\left.\frac{\partial f}{\partial z}\right|_k \approx \frac{f_k - f_{k-1}}{\Delta z}</annotation></semantics></math></span>, and defining the stage holdup as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>k</mi></msub><mo>=</mo><msub><mi>h</mi><mi>L</mi></msub><mi mathvariant="normal">Δ</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">M_k = h_L \Delta z</annotation></semantics></math></span>, we recover the pseudo-tray equations:</p>
@@ -374,8 +425,13 @@
     <canvas role="img" aria-labelledby="animation-title-pressure" aria-describedby="animation-caption-pressure" hidden></canvas>
   </div>
   <figcaption id="animation-caption-pressure">At fixed temperature and pressure, the same simulation example compares a 55% trial prediction with the saved distillate estimate. The motion illustrates the loss curve.</figcaption>
-</figure>
-<h2 id="datasets-experimental-results">Datasets &amp; Experimental Results</h2>
+</figure></div>
+        <div class="section-media"><figure>
+        <img src="./media/flange-detail-sketch.png" alt="" width="671" height="806" loading="lazy" decoding="async">
+      </figure></div>
+      </div>
+<div class="story-section">
+        <div class="prose"><h2 id="datasets-experimental-results">Datasets &amp; Experimental Results</h2>
 <p>Because Columna 4 could not be instrumented while closed, we validated each piece of the stack on the most appropriate dataset—keeping clearly separated what each dataset proves and what it does not:</p>
 <div class="table-scroll" role="region" aria-label="Datasets &amp;amp; Experimental Results table" tabindex="0">
 <table>
@@ -511,8 +567,13 @@
     <canvas role="img" aria-labelledby="animation-title-training" aria-describedby="animation-caption-training" hidden></canvas>
   </div>
   <figcaption id="animation-caption-training">Data fit and the physics penalties score the same predictions. The gradient of their sum flows back into the shared GRU weights.</figcaption>
-</figure>
-<h2 id="the-operator-interface">The Operator Interface</h2>
+</figure></div>
+        <div class="section-media"><figure>
+        <img src="./media/plant-structure.jpg" alt="" width="1200" height="1600" loading="lazy" decoding="async">
+      </figure></div>
+      </div>
+<div class="story-section">
+        <div class="prose"><h2 id="the-operator-interface">The Operator Interface</h2>
 <p>I designed the operator interface around <strong>High-Performance HMI (ISA-101)</strong> principles: light neutral background, minimal visual noise, color reserved strictly for abnormal states and alarms, and clear separation across columns 1–7.</p>
 <p>Key features for the operator:</p>
 <ul>
@@ -525,12 +586,15 @@
     <img src="./media/hmi-screenshot.jpg" alt="High-Performance ISA-101 Operator HMI for Columna 4" width="1024" height="575" loading="lazy" decoding="async">
   </a>
   <figcaption>Columna 4 operator interface prototype. Select the image to view it at full size.</figcaption>
-</figure>
-<h2 id="source-code-references">Source Code &amp; References</h2>
+</figure></div>
+      </div>
+<div class="story-section">
+        <div class="prose"><h2 id="source-code-references">Source Code &amp; References</h2>
 <ul>
 <li><strong>GitHub Repository:</strong> <a href="https://github.com/quirosaspron/chemical-plant-digital-twin">github.com/quirosaspron/chemical-plant-digital-twin</a></li>
 <li><strong>Reference Paper:</strong> Park, H., Kwon, H., Cho, H., &amp; Kim, J. (2022). <em>A framework for energy optimization of distillation process using machine learning-based predictive model.</em> <em>Energy Science &amp; Engineering</em>, 10(6), 1913–1924. <a href="https://doi.org/10.1002/ese3.1134">https://doi.org/10.1002/ese3.1134</a></li>
-</ul>
+</ul></div>
+      </div>
           </div>
         </div>
       </article>
