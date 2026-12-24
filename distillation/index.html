@@ -124,6 +124,9 @@
       th:first-child { min-width: 9rem; }
       .media-figure img { border-radius: 2px; }
       .media-figure img[hidden] { display: none; }
+      .packing-cutaway { text-align: center; }
+      .packing-cutaway img { width: auto; height: clamp(350px, 75svh, 620px); margin: 0 auto; object-fit: contain; }
+      .packing-comparison img { width: 100%; }
       .animation-panel { border-top: 1px solid var(--line); padding: .55rem 0 0; }
       .animation-header { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
       .animation-header strong { font-size: .9rem; line-height: 1.35; }
@@ -410,14 +413,20 @@
 <div class="story-section continued">
         <div class="prose"><h3 id="packed-column-continuous-model">Packed Column (Continuous Model)</h3>
 <p>In a packed column, contact between phases occurs continuously along the height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> rather than at discrete points. We define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(z)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(z)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x_i(z)</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y_i(z)</annotation></semantics></math></span> as the molar flow rates and compositions at any given height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span>.</p>
-<figure class="media-figure">
-  <img src="https://www.chemicalpackings.com/uploads/20241011/how-structured-packing-works.jpg" alt="How structured packing works" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden = true">
-  <figcaption><a href="https://www.chemicalpackings.com/uploads/20241011/how-structured-packing-works.jpg">How structured packing works · Chemical Packings</a></figcaption>
-</figure>
-<figure class="media-figure">
-  <img src="https://www.chemicalpackings.com/uploads/20241011/structured-packing.jpg" alt="Structured packing" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden = true">
-  <figcaption><a href="https://www.chemicalpackings.com/uploads/20241011/structured-packing.jpg">Structured packing · Chemical Packings</a></figcaption>
-</figure>
+<figure class="media-figure packing-cutaway">
+          <img src="./media/column-cutaway.png" alt="Cutaway of a distillation column showing structured, random, and grid packing" width="720" height="1800" loading="lazy" decoding="async">
+          <figcaption>Illustrative cutaway with structured, random, and grid packing from top to bottom.</figcaption>
+        </figure>
+<p>Liquid spreads over the packing as it flows down the column. Vapor rises through the open spaces, and the wetted surface gives the two phases room to exchange material. The shape and arrangement of the packing change how much contact area is available and how easily the vapor can pass through.</p>
+<figure class="media-figure packing-comparison">
+          <img src="./media/packing-comparison.png" alt="Packing comparison, from left to right: corrugated sheets, loose rings, and open grids" width="1800" height="596" loading="lazy" decoding="async">
+          <figcaption>From left to right: structured packing, random packing, and grid packing.</figcaption>
+        </figure>
+<ul>
+<li><strong>Structured packing.</strong> The corrugated sheets on the left are arranged in layers. They give the liquid a large surface to spread over and provide channels for the rising vapor. This geometry is useful when separation efficiency and low pressure drop both matter. <a href="https://www.sulzer.com/en/products/separation-technology/structured-packings">Sulzer structured packings</a></li>
+<li><strong>Random packing.</strong> The rings in the middle are loose pieces that form a bed without a fixed orientation. Liquid wets the surfaces of the individual pieces, and vapor passes through the spaces between them. Rings and saddles are common shapes, and the loose pieces are straightforward to replace. <a href="https://www.sulzer.com/en/products/separation-technology/random-packings">Sulzer random packings</a></li>
+<li><strong>Grid packing.</strong> The rigid modules on the right form wider, more open passages. This geometry keeps flow resistance low and is useful in services where deposits or suspended solids can foul the packing. <a href="https://www.sulzer.com/en/shared/products/structured-grid-packings">Sulzer grid packings</a></li>
+</ul>
 <h4 id="continuous-dynamic-mesh-derivation">Continuous Dynamic MESH Derivation</h4>
 <p>For a dynamic system where properties change over both time <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> and height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span>, the governing equations are expressed as partial differential equations (PDEs):</p>
 <ul>
