@@ -20,6 +20,7 @@
         --placeholder: #dcd9d1;
         --ui-font: "Inter", Arial, Helvetica, sans-serif;
         --display-font: Optima, "Optima Nova", "Segoe UI", Arial, sans-serif;
+        --heading-tracking: 0.27em;
       }
       body.dark {
         --background: #151515;
@@ -95,12 +96,10 @@
         border-right: 1px solid var(--line);
       }
 
-      .intro-panel { display: flex; flex: 0 0 96vw; flex-direction: column; padding-left: calc(var(--rail-width) + 6vw); }
+      .intro-panel { display: flex; flex: 0 0 106vw; flex-direction: column; padding-left: calc(var(--rail-width) + 6vw); }
       .intro-grid { flex: 1; display: flex; align-items: flex-end; padding: 120px 0 135px; }
       .intro-copy { position: absolute; right: 5vw; bottom: clamp(65px, 16vh, 150px); left: calc(var(--rail-width) + 6vw); z-index: 2; min-width: 0; width: auto; align-self: auto; }
-      .intro-copy h1 { max-width: none; margin: 0 0 24px; white-space: nowrap; font-family: var(--display-font); font-size: clamp(2.4rem, 4vw, 5.2rem); font-weight: 400; font-synthesis: none; line-height: 1; letter-spacing: 0.22em; text-transform: uppercase; }
-      .intro-copy h1 span { display: inline-block; }
-      .intro-copy h1 span + span { margin-left: 0.44em; }
+      .intro-copy h1 { display: flex; flex-wrap: wrap; gap: 0.15em 0.44em; margin: 0 0 24px; font-family: var(--display-font); font-size: clamp(2.4rem, 4vw, 5.2rem); font-weight: 400; font-synthesis: none; line-height: 1; letter-spacing: var(--heading-tracking); text-transform: uppercase; }
       .intro-copy p { max-width: none; margin: 0 0 11px; color: var(--secondary); font-size: 10px; letter-spacing: 0.11em; text-transform: uppercase; white-space: nowrap; }
       .intro-copy .current { margin-top: 30px; color: var(--foreground); }
       .intro-footer { display: flex; justify-content: space-between; gap: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--secondary); font-size: 11px; }
@@ -115,7 +114,7 @@
 
       .timeline-panel { width: var(--timeline-width, 4400px); flex-basis: var(--timeline-width, 4400px); padding-right: 7vw; }
       .timeline-panel::before { content: ""; position: absolute; top: calc(56% + 23.2px); right: 0; left: 6vw; height: 1px; background: var(--line); }
-      .timeline-title { max-width: none; margin: 0; white-space: nowrap; font-family: var(--display-font); font-size: clamp(1.8rem, 2.6vw, 3rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.045em; }
+      .timeline-title { margin: 0; font-family: var(--display-font); font-size: clamp(1.8rem, 2.6vw, 3rem); font-weight: 400; line-height: 1.05; letter-spacing: var(--heading-tracking); text-transform: uppercase; }
       .timeline-entries { position: absolute; top: 96px; right: 7vw; bottom: 34px; left: 6vw; display: flex; align-items: stretch; gap: 90px; width: max-content; }
       .timeline-entry { position: relative; flex: 0 0 300px; height: 100%; opacity: 0; transform: translateY(18px); transition: opacity 420ms ease var(--entry-delay, 0ms), transform 420ms ease var(--entry-delay, 0ms); }
       .timeline-entry.is-visible { opacity: 1; transform: translateY(0); }
@@ -220,6 +219,7 @@
       .vertical-scroll-driver { height: 100vh; }
 
       @media (max-width: 900px) {
+        :root { --heading-tracking: 0.18em; }
         html { scroll-behavior: smooth; }
         body { overflow-y: auto; }
         .horizontal-viewport { position: static; width: 100vw; height: auto; overflow: visible; }
@@ -235,9 +235,8 @@
         .intro-handwriting { display: none; }
         .intro-grid { display: flex; align-items: flex-end; min-height: 0; padding: 22px 0 0; }
         .intro-copy { position: static; width: 100%; }
-        .intro-copy h1 { margin-bottom: 28px; white-space: normal; font-size: clamp(2rem, 9vw, 3.1rem); line-height: 1.08; letter-spacing: 0.13em; }
+        .intro-copy h1 { display: block; margin-bottom: 28px; font-size: clamp(2rem, 9vw, 3.1rem); line-height: 1.08; }
         .intro-copy h1 span { display: block; }
-        .intro-copy h1 span + span { margin-left: 0; }
         .intro-copy p { max-width: 100%; margin-bottom: 9px; font-size: 10px; line-height: 1.5; white-space: normal; }
         .portrait-panel { min-height: 76svh; padding: 60px 7vw; }
         .portrait-panel img { width: min(100%, 470px); height: auto; max-height: 68svh; }
@@ -274,9 +273,6 @@
         .next-link span { font-size: 11px; }
         .back-button { top: 16px; right: 16px; left: auto; width: 44px; height: 44px; }
         .vertical-scroll-driver { display: none; }
-      }
-      @media (min-width: 1250px) {
-        .intro-copy h1 { max-width: none; white-space: nowrap; }
       }
       @media (prefers-reduced-motion: reduce) {
         .portrait-panel img { filter: none; }
@@ -316,7 +312,7 @@
         </section>
 
         <section class="panel timeline-panel" id="timeline" aria-labelledby="timeline-title">
-          <h2 class="timeline-title" id="timeline-title">Education, experience, and projects</h2>
+          <h2 class="timeline-title" id="timeline-title">EDUCATION EXPERIENCE PROJECTS</h2>
           <div class="timeline-entries">
             <article class="timeline-entry"><span class="timeline-dot" aria-hidden="true"></span><div class="entry-card above"><p class="entry-year">2022—2023</p><h3>Panteras Racing</h3><p>Founded Panteras Racing in PrepaUP; team leader, project manager, and sponsorship manager.</p><ul class="entry-facts"><li>Designed the Panteras Racing brand identity</li><li>Initially called Leben Forcer</li><li>More than MXN 1.5M in sponsorships</li></ul></div><div class="entry-media photo-pair" aria-label="Panteras Racing: two images"><img class="event-logo" src="assets/f1-in-schools-stacked.svg" alt="F1 in Schools logo" loading="lazy" decoding="async"><img class="event-photo" src="assets/panteras-racing-founding-photo.jpg" alt="Early Panteras Racing planning at a whiteboard" loading="lazy" decoding="async"></div></article>
             <article class="timeline-entry"><span class="timeline-dot" aria-hidden="true"></span><div class="entry-card below"><p class="entry-year">2022</p><h3>Silverstone world finals</h3><p>F1 in Schools World Finals.</p><ul class="entry-facts"><li>In charge of key competition deliverables.</li><li>Enterprise portfolio</li><li>Project management portfolio</li><li>Verbal presentation</li></ul></div><div class="entry-media photo-large silverstone-photo" aria-label="Silverstone World Finals photo"><img src="assets/silverstone-world-finals-2026.jpg" alt="Leben Forcer Akron team presentation at the Silverstone World Finals" loading="lazy" decoding="async"></div></article>
