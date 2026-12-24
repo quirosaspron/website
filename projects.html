@@ -62,6 +62,14 @@
       .project-link h2 { margin: 0; font: 400 clamp(1rem, 2.6vw, 2.15rem)/1.2 var(--display-font); letter-spacing: .08em; }
       .project-photo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
       .project-arrow { font-size: 1.2rem; }
+      @media (min-width: 721px) {
+        .project-link {
+          grid-template-columns: 50% 10% 27% minmax(0, 1fr);
+          column-gap: 0;
+        }
+        .project-photo { grid-column: 3; aspect-ratio: 6 / 5; }
+        .project-arrow { justify-self: end; }
+      }
       @media (max-width: 720px) {
         .site-name { font-size: 13px; letter-spacing: .13em; }
         h1 { letter-spacing: .18em; }
